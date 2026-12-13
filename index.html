@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +8,12 @@
   <meta name="author" content="Hamed Sangin">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hamedsangin.cv/">
+  <link rel="alternate" hreflang="en" href="https://hamedsangin.cv/?lang=en">
+  <link rel="alternate" hreflang="it" href="https://hamedsangin.cv/?lang=it">
+  <link rel="alternate" hreflang="de" href="https://hamedsangin.cv/?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://hamedsangin.cv/?lang=fr">
+  <link rel="alternate" hreflang="fa" href="https://hamedsangin.cv/?lang=fa">
+  <link rel="alternate" hreflang="x-default" href="https://hamedsangin.cv/">
 
   <!-- Open Graph & Social Previews -->
   <meta property="og:type" content="website">
@@ -26,19 +32,26 @@
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <!-- Curated Editorial Typography -->
+  <!-- Curated Editorial Typography (Latin + Persian Vazirmatn) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Prevent theme flash on first paint -->
+  <!-- Prevent theme and RTL/language flash on first paint -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem("hs-theme");
+        var savedTheme = localStorage.getItem("hs-theme");
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = saved || (prefersDark ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme", savedTheme || (prefersDark ? "dark" : "light"));
+
+        var supported = ["en", "it", "de", "fr", "fa"];
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = (params.get("lang") || "").toLowerCase();
+        var savedLang = (localStorage.getItem("hs-lang") || "").toLowerCase();
+        var lang = supported.indexOf(urlLang) !== -1 ? urlLang : (supported.indexOf(savedLang) !== -1 ? savedLang : "en");
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute("dir", lang === "fa" ? "rtl" : "ltr");
       } catch (e) {}
     })();
   </script>
@@ -85,26 +98,46 @@
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="ui.skipToContent">Skip to main content</a>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Hamed Sangin home">
-        <span class="brand-name">Hamed Sangin</span>
-        <span class="brand-domain">hamedsangin.cv</span>
+        <span class="brand-name" data-i18n="hero.name">Hamed Sangin</span>
+        <span class="brand-domain ltr-isolate">hamedsangin.cv</span>
       </a>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#research">Research</a>
-        <a class="nav-link" href="#publications">Publications</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#skills">Skills</a>
-        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#about" data-i18n="ui.nav.about">About</a>
+        <a class="nav-link" href="#research" data-i18n="ui.nav.research">Research</a>
+        <a class="nav-link" href="#publications" data-i18n="ui.nav.publications">Publications</a>
+        <a class="nav-link" href="#experience" data-i18n="ui.nav.experience">Experience</a>
+        <a class="nav-link" href="#skills" data-i18n="ui.nav.skills">Skills</a>
+        <a class="nav-link" href="#contact" data-i18n="ui.nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <a class="cv-pill" id="header-cv-link" href="assets/Hamed_Sangin_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV PDF">
+        <div class="lang-switcher" id="lang-switcher">
+          <button
+            type="button"
+            class="lang-btn"
+            id="lang-toggle"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="lang-menu"
+            aria-label="Select language"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/>
+            </svg>
+            <span id="lang-current-code">EN</span>
+            <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" aria-label="Language options"></div>
+        </div>
+
+        <a class="cv-pill ltr-isolate" id="header-cv-link" href="assets/Hamed_Sangin_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV PDF">
           CV.pdf
         </a>
 
@@ -144,14 +177,15 @@
 
     <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation">
       <ul class="nav-mobile-list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#research">Research &amp; Projects</a></li>
-        <li><a href="#publications">Publications</a></li>
-        <li><a href="#experience">Education &amp; Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="assets/Hamed_Sangin_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF) ↗</a></li>
+        <li><a href="#about" data-i18n="ui.nav.about">About</a></li>
+        <li><a href="#research" data-i18n="ui.nav.research">Research</a></li>
+        <li><a href="#publications" data-i18n="ui.nav.publications">Publications</a></li>
+        <li><a href="#experience" data-i18n="ui.nav.experience">Experience</a></li>
+        <li><a href="#skills" data-i18n="ui.nav.skills">Skills</a></li>
+        <li><a href="#contact" data-i18n="ui.nav.contact">Contact</a></li>
+        <li><a href="assets/Hamed_Sangin_CV.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="ui.downloadCv">Download CV (PDF)</span> ↗</a></li>
       </ul>
+      <div class="mobile-lang-bar" id="mobile-lang-bar" role="group" aria-label="Language switcher"></div>
     </nav>
   </header>
 
@@ -163,9 +197,9 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <p class="eyebrow">Bolzano, Italy · Eurac Research · Sustainable Built Environments</p>
-            <h1 class="hero-title" id="hero-heading">Hamed Sangin</h1>
-            <p class="hero-lead">
+            <p class="eyebrow" data-i18n="hero.eyebrow">Bolzano, Italy · Eurac Research · Sustainable Built Environments</p>
+            <h1 class="hero-title" id="hero-heading" data-i18n="hero.name">Hamed Sangin</h1>
+            <p class="hero-lead" id="hero-lead">
               Designing <em>climate-responsive built environments</em> through building performance simulation, nature-based solutions, and multi-objective optimization.
             </p>
             <p class="hero-bio" id="hero-summary"></p>
@@ -173,12 +207,12 @@
 
             <div class="hero-actions">
               <a href="#publications" class="btn btn-primary" id="cta-publications">
-                Explore Publications
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                <span data-i18n="ui.explorePublications">Explore Publications</span>
+                <svg class="btn-arrow-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
               <a href="assets/Hamed_Sangin_CV.pdf" class="btn btn-secondary" id="cta-download-cv" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-                Download CV (PDF)
+                <span data-i18n="ui.downloadCv">Download CV (PDF)</span>
               </a>
             </div>
 
@@ -195,7 +229,7 @@
               <a class="text-link" id="hero-github-link" href="https://github.com/hamedsangin" target="_blank" rel="noopener noreferrer">
                 GitHub <span class="arrow" aria-hidden="true">↗</span>
               </a>
-              <a class="text-link" id="hero-email-link" href="mailto:hamed.sangin@gmail.com">
+              <a class="text-link ltr-isolate" id="hero-email-link" href="mailto:hamed.sangin@gmail.com">
                 hamed.sangin@gmail.com
               </a>
             </div>
@@ -216,15 +250,15 @@
                 </picture>
               </div>
               <figcaption class="hero-figcaption">
-                <span class="figcaption-title">Daylight, Adaptive Envelopes &amp; Urban Microclimate</span>
-                <span class="figcaption-meta">46.4983° N, 11.3548° E · Bolzano / Bozen, Italy</span>
+                <span class="figcaption-title" data-i18n="hero.figureTitle">Daylight, Adaptive Envelopes &amp; Urban Microclimate</span>
+                <span class="figcaption-meta"><span class="ltr-isolate">46.4983° N, 11.3548° E</span> · <span data-i18n="sections.contactLocationValue">Bolzano / Bozen, Italy</span></span>
               </figcaption>
             </figure>
 
             <div class="hero-affiliation-card">
-              <span class="affiliation-label">Current Appointment</span>
-              <span class="affiliation-role">Trainee Researcher — NbS, Ecosystem Services &amp; Microclimate</span>
-              <span class="affiliation-org">Eurac Research · Institute for Renewable Energy (2026–Present)</span>
+              <span class="affiliation-label" data-i18n="hero.appointmentLabel">Current Appointment</span>
+              <span class="affiliation-role" data-i18n="hero.appointmentRole">Trainee Researcher — NbS, Ecosystem Services &amp; Microclimate</span>
+              <span class="affiliation-org" data-i18n="hero.appointmentOrg">Eurac Research · Institute for Renewable Energy (2026–Present)</span>
             </div>
           </aside>
         </div>
@@ -240,18 +274,18 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">01 / Research &amp; Projects</p>
-            <h2 class="section-title" id="research-heading">Research Agenda &amp; Selected Work</h2>
+            <p class="section-kicker" data-i18n="sections.researchKicker">01 / Research &amp; Projects</p>
+            <h2 class="section-title" id="research-heading" data-i18n="sections.researchTitle">Research Agenda &amp; Selected Work</h2>
           </div>
-          <p class="section-subtitle">
+          <p class="section-subtitle" data-i18n="sections.researchSubtitle">
             Bridging environmental physics, parametric architecture, and data-driven simulation to evaluate low-carbon, human-centered urban and building systems.
           </p>
         </div>
 
-        <h3 class="subsection-title reveal">Core Research Directions</h3>
+        <h3 class="subsection-title reveal" data-i18n="sections.researchThemesHeading">Core Research Directions</h3>
         <div class="themes-grid reveal" id="research-themes"></div>
 
-        <h3 class="subsection-title reveal">Software Tools, Open Datasets &amp; Featured Projects</h3>
+        <h3 class="subsection-title reveal" data-i18n="sections.projectsHeading">Software Tools, Open Datasets &amp; Featured Projects</h3>
         <div class="projects-grid reveal" id="projects-grid"></div>
       </div>
     </section>
@@ -263,10 +297,10 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">02 / Publications</p>
-            <h2 class="section-title" id="publications-heading">Scholarly Output</h2>
+            <p class="section-kicker" data-i18n="sections.pubKicker">02 / Publications</p>
+            <h2 class="section-title" id="publications-heading" data-i18n="sections.pubTitle">Scholarly Output</h2>
           </div>
-          <p class="section-subtitle">
+          <p class="section-subtitle" data-i18n="sections.pubSubtitle">
             Peer-reviewed journal articles across Q1–Q3 venues, manuscripts under review, international conference proceedings, and authored or translated books.
           </p>
         </div>
@@ -282,7 +316,7 @@
                 <circle cx="11" cy="11" r="7"/>
                 <path d="m20 20-3.5-3.5"/>
               </svg>
-              <label for="pub-search" class="sr-only">Filter publications by keyword, journal, or year</label>
+              <label for="pub-search" class="sr-only" data-i18n="ui.searchPlaceholder">Filter publications</label>
               <input
                 type="search"
                 id="pub-search"
@@ -305,41 +339,41 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">03 / Background</p>
-            <h2 class="section-title" id="experience-heading">Education, Experience &amp; Recognition</h2>
+            <p class="section-kicker" data-i18n="sections.expKicker">03 / Background</p>
+            <h2 class="section-title" id="experience-heading" data-i18n="sections.expTitle">Education, Experience &amp; Recognition</h2>
           </div>
-          <p class="section-subtitle">
+          <p class="section-subtitle" data-i18n="sections.expSubtitle">
             Academic training across Italy and Iran paired with interdisciplinary research, sustainability consulting, university teaching, and international peer review.
           </p>
         </div>
 
         <div class="cv-split reveal">
           <div>
-            <h3 class="subsection-title">Education</h3>
+            <h3 class="subsection-title" data-i18n="sections.educationHeading">Education</h3>
             <div class="timeline" id="education-timeline"></div>
           </div>
 
           <div>
-            <h3 class="subsection-title">Research &amp; Consulting Experience</h3>
+            <h3 class="subsection-title" data-i18n="sections.experienceHeading">Research &amp; Consulting Experience</h3>
             <div class="timeline" id="experience-timeline"></div>
 
             <div class="teaching-ledger">
-              <h3 class="subsection-title">Teaching &amp; Academic Instruction</h3>
+              <h3 class="subsection-title" data-i18n="sections.teachingHeading">Teaching &amp; Academic Instruction</h3>
               <div id="teaching-list"></div>
             </div>
           </div>
         </div>
 
         <div class="awards-section reveal">
-          <h3 class="subsection-title">Honors, Fellowships &amp; Competitions</h3>
+          <h3 class="subsection-title" data-i18n="sections.awardsHeading">Honors, Fellowships &amp; Competitions</h3>
           <div class="awards-grid" id="awards-grid"></div>
         </div>
 
         <div class="accordion-stack reveal">
           <details class="drawer" id="peer-review-drawer">
             <summary>
-              <span>Academic Peer Review — International Journals &amp; Conferences</span>
-              <span class="drawer-summary-meta">23 Journals · UIA 2023</span>
+              <span data-i18n="sections.peerReviewSummary">Academic Peer Review — International Journals &amp; Conferences</span>
+              <span class="drawer-summary-meta" data-i18n="sections.peerReviewMeta">23 Journals · UIA 2023</span>
               <svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="drawer-body">
@@ -349,8 +383,8 @@
 
           <details class="drawer" id="certificates-drawer">
             <summary>
-              <span>Specialized Courses &amp; Verified Certificates</span>
-              <span class="drawer-summary-meta">25 Credentials</span>
+              <span data-i18n="sections.certificatesSummary">Specialized Courses &amp; Verified Certificates</span>
+              <span class="drawer-summary-meta" data-i18n="sections.certificatesMeta">25 Credentials</span>
               <svg class="drawer-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
             <div class="drawer-body">
@@ -368,10 +402,10 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">04 / Capabilities</p>
-            <h2 class="section-title" id="skills-heading">Technical &amp; Computational Skills</h2>
+            <p class="section-kicker" data-i18n="sections.skillsKicker">04 / Capabilities</p>
+            <h2 class="section-title" id="skills-heading" data-i18n="sections.skillsTitle">Technical &amp; Computational Skills</h2>
           </div>
-          <p class="section-subtitle">
+          <p class="section-subtitle" data-i18n="sections.skillsSubtitle">
             Simulation engines, urban microclimate models, multi-objective optimization frameworks, BIM workflows, and scientific Python toolchains.
           </p>
         </div>
@@ -379,7 +413,7 @@
         <div class="skills-grid reveal" id="skills-grid"></div>
 
         <div class="languages-bar reveal">
-          <h3 class="subsection-title" style="margin: 0;">Languages</h3>
+          <h3 class="subsection-title" style="margin: 0;" data-i18n="sections.languagesHeading">Languages</h3>
           <div class="languages-list" id="languages-list"></div>
         </div>
       </div>
@@ -392,49 +426,49 @@
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-kicker">05 / Contact</p>
-            <h2 class="section-title" id="contact-heading">Connect &amp; Collaborate</h2>
+            <p class="section-kicker" data-i18n="sections.contactKicker">05 / Contact</p>
+            <h2 class="section-title" id="contact-heading" data-i18n="sections.contactTitle">Connect &amp; Collaborate</h2>
           </div>
         </div>
 
         <div class="contact-grid reveal">
           <div>
-            <p class="contact-copy">
+            <p class="contact-copy" data-i18n="sections.contactCopy">
               I welcome research collaborations, doctoral or postdoctoral opportunities, invited lectures, journal peer-review requests, and sustainability consulting focused on climate-responsive architecture, building performance simulation, and urban microclimate.
             </p>
 
             <div class="contact-direct">
               <div class="contact-row">
-                <span class="contact-label">Email</span>
-                <a class="contact-value" id="contact-email-link" href="mailto:hamed.sangin@gmail.com">hamed.sangin@gmail.com</a>
-                <button type="button" class="copy-inline-btn" id="copy-email-btn" aria-label="Copy email address">Copy</button>
+                <span class="contact-label" data-i18n="sections.contactEmail">Email</span>
+                <a class="contact-value ltr-isolate" id="contact-email-link" href="mailto:hamed.sangin@gmail.com">hamed.sangin@gmail.com</a>
+                <button type="button" class="copy-inline-btn" id="copy-email-btn" aria-label="Copy email address" data-i18n="ui.copy">Copy</button>
               </div>
               <div class="contact-row">
-                <span class="contact-label">Phone</span>
-                <a class="contact-value" href="tel:+393287823321">(+39) 328 782 3321</a>
+                <span class="contact-label" data-i18n="sections.contactPhone">Phone</span>
+                <a class="contact-value ltr-isolate" href="tel:+393287823321">(+39) 328 782 3321</a>
               </div>
               <div class="contact-row">
-                <span class="contact-label">Location</span>
-                <span class="contact-value">Bolzano / Bozen, Italy</span>
+                <span class="contact-label" data-i18n="sections.contactLocation">Location</span>
+                <span class="contact-value" data-i18n="sections.contactLocationValue">Bolzano / Bozen, Italy</span>
               </div>
             </div>
 
             <div class="hero-actions" style="margin-bottom: 0;">
-              <a href="mailto:hamed.sangin@gmail.com?subject=Research%20Inquiry%20%E2%80%94%20hamedsangin.cv" class="btn btn-primary" id="contact-send-email">
+              <a href="mailto:hamed.sangin@gmail.com?subject=Research%20Inquiry%20%E2%80%94%20hamedsangin.cv" class="btn btn-primary" id="contact-send-email" data-i18n="ui.sendEmail">
                 Send an Email
               </a>
-              <a href="assets/Hamed_Sangin_CV.pdf" class="btn btn-secondary" id="contact-download-cv" target="_blank" rel="noopener noreferrer">
+              <a href="assets/Hamed_Sangin_CV.pdf" class="btn btn-secondary" id="contact-download-cv" target="_blank" rel="noopener noreferrer" data-i18n="ui.downloadFullCv">
                 Download Full CV (PDF)
               </a>
             </div>
 
-            <p class="references-note">
+            <p class="references-note" data-i18n="sections.referencesNote">
               Academic references from Politecnico di Torino collaborators, Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad, and University of Tehran are included in the PDF CV and available upon request.
             </p>
           </div>
 
           <div>
-            <h3 class="subsection-title">Academic &amp; Developer Profiles</h3>
+            <h3 class="subsection-title" data-i18n="sections.contactProfilesHeading">Academic &amp; Social Profiles</h3>
             <div class="profile-links-list" id="profile-links-list"></div>
           </div>
         </div>
@@ -444,13 +478,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>© <span id="footer-year">2026</span> Hamed Sangin · <span class="footer-meta">hamedsangin.cv</span></div>
-      <div class="footer-meta">Bolzano, Italy · Built for fast static hosting</div>
-      <a href="#top" class="text-link">Back to top <span class="arrow" aria-hidden="true">↑</span></a>
+      <div>© <span id="footer-year">2026</span> <span data-i18n="hero.name">Hamed Sangin</span> · <span class="footer-meta ltr-isolate">hamedsangin.cv</span></div>
+      <div class="footer-meta" data-i18n="sections.footerTagline">Bolzano, Italy · Built for fast static hosting</div>
+      <a href="#top" class="text-link"><span data-i18n="ui.backToTop">Back to top</span> <span class="arrow" aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
   <script src="data.js" defer></script>
+  <script src="i18n.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

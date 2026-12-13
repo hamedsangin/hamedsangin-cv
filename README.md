@@ -6,16 +6,17 @@ Personal academic and portfolio website for **Hamed Sangin** — interdisciplina
 
 Zero-build, fast-loading static site ready for **GitHub Pages** or **Cloudflare Pages**:
 
-- `index.html` — Semantic HTML5, SEO meta tags, Open Graph cards, and JSON-LD `Person` schema
-- `styles.css` — Vanilla CSS editorial design system with light/dark themes and print stylesheet
-- `data.js` — Single structured file holding all bio, projects, publications, education, skills, awards, peer review, and profile links
-- `app.js` — Theme switcher, interactive publication tabs/filters/search, one-click citation & email copy, and scroll spy
+- `index.html` — Semantic HTML5, SEO meta tags, `hreflang` alternates, Open Graph cards, and JSON-LD `Person` schema
+- `styles.css` — Vanilla CSS editorial design system with light/dark themes, Persian `Vazirmatn` typography, full RTL mirroring, and print stylesheet
+- `data.js` — Canonical CV links, DOIs, publications, peer review journals, certificates, and skills
+- `i18n.js` — Complete 5-language localization (`en`, `it`, `de`, `fr`, `fa`) with direct link support (`?lang=en|it|de|fr|fa`)
+- `app.js` — Language & theme switchers, interactive publication tabs/filters/search, one-click citation & email copy, and scroll spy
 - `assets/` — Downloadable CV PDF (`Hamed_Sangin_CV.pdf`) and optimized hero visuals (`daylight-study.webp` / `.jpg`)
 - `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`, `favicon.svg` — Static hosting & SEO configuration
 
 ## Updating Content
 
-Edit `data.js` to add new publications, update roles, or set your direct LinkedIn profile URL (`profile.links.linkedin`).
+Edit `data.js` for new publications, DOIs, or links, and `i18n.js` to adjust copy in English, Italian, German, French, or Persian.
 
 ## Local Preview
 
