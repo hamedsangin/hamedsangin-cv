@@ -10,10 +10,14 @@ window.SITE_DATA = {
     affiliation: "Eurac Research · Institute for Renewable Energy",
     location: "Bolzano, Italy",
     coordinates: "46.4983° N, 11.3548° E",
-    email: "hamed.sangin@gmail.com",
-    phone: "(+39) 328 782 3321",
-    phoneHref: "tel:+393287823321",
-    cvPdf: "assets/Hamed_Sangin_CV.pdf",
+    // Reversed position-salted XOR vault (decoded only on trusted human interaction)
+    contactVault: {
+      k: 53,
+      e: [88, 83, 32, 100, 61, 49, 62, 11, 10, 52, 21, 107, 110, 126, 118, 109, 11, 72, 86, 87, 32, 32],
+      p: [4, 14, 112, 121, 99, 96, 104, 94, 95, 71, 66, 49, 34],
+      pd: [4, 14, 112, 121, 113, 106, 103, 81, 77, 76, 73, 49, 41, 57, 46, 45, 14, 4]
+    },
+    cvPdf: "assets/Hamed_Sangin_CV.pdf?v=2",
     headline:
       "Designing climate-responsive built environments through simulation, nature-based solutions, and data-driven optimization.",
     summary:

@@ -16,7 +16,11 @@
     lang: "en",
     pubTab: "published",
     pubTier: "all",
-    pubQuery: ""
+    pubQuery: "",
+    revealed: {
+      email: false,
+      phone: false
+    }
   };
 
   // =========================================================================
@@ -964,22 +968,109 @@
         )
         .join("");
     }
+    syncProtectedContactLabels();
   }
 
-  function initCopyEmail() {
-    const copyBtn = document.getElementById("copy-email-btn");
-    if (!copyBtn) return;
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await copyToClipboard(data.profile.email);
-        copyBtn.textContent = getLocale().ui.copied;
-        copyBtn.classList.add("is-copied");
-        setTimeout(() => {
-          copyBtn.textContent = getLocale().ui.copy;
-          copyBtn.classList.remove("is-copied");
-        }, 1800);
-      } catch (_) {}
-    });
+  function decodeVault(bytes) {
+    const vault = data.profile.contactVault;
+    if (!vault || !Array.isArray(bytes)) return "";
+    const chars = bytes.map((b, i) => String.fromCharCode(b ^ ((vault.k + i * 7) & 0x7f)));
+    return chars.reverse().join("");
+  }
+
+  function syncProtectedContactLabels() {
+    const loc = getLocale();
+    const emailBtn = document.getElementById("reveal-email-btn");
+    const phoneBtn = document.getElementById("reveal-phone-btn");
+    if (emailBtn && !emailBtn.classList.contains("is-copied")) {
+      emailBtn.textContent = appState.revealed.email ? loc.ui.copy : loc.ui.revealEmail;
+    }
+    if (phoneBtn && !phoneBtn.classList.contains("is-copied")) {
+      phoneBtn.textContent = appState.revealed.phone ? loc.ui.copy : loc.ui.revealPhone;
+    }
+  }
+
+  function revealEmailInDom() {
+    const vault = data.profile.contactVault;
+    const slot = document.getElementById("contact-email-slot");
+    if (!vault || !slot) return "";
+    const email = decodeVault(vault.e);
+    if (!appState.revealed.email) {
+      slot.innerHTML = `<a class="contact-value ltr-isolate" id="contact-email-link" href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`;
+      appState.revealed.email = true;
+      syncProtectedContactLabels();
+    }
+    return email;
+  }
+
+  function revealPhoneInDom() {
+    const vault = data.profile.contactVault;
+    const slot = document.getElementById("contact-phone-slot");
+    if (!vault || !slot) return "";
+    const phoneHref = decodeVault(vault.p);
+    const phoneDisplay = decodeVault(vault.pd);
+    if (!appState.revealed.phone) {
+      slot.innerHTML = `<a class="contact-value ltr-isolate" id="contact-phone-link" href="tel:${escapeHtml(phoneHref)}">${escapeHtml(phoneDisplay)}</a>`;
+      appState.revealed.phone = true;
+      syncProtectedContactLabels();
+    }
+    return phoneDisplay;
+  }
+
+  function initProtectedContacts() {
+    const emailBtn = document.getElementById("reveal-email-btn");
+    const phoneBtn = document.getElementById("reveal-phone-btn");
+    const sendEmailBtn = document.getElementById("contact-send-email");
+
+    if (emailBtn) {
+      emailBtn.addEventListener("click", async (e) => {
+        if (e && e.isTrusted === false) return;
+        if (!appState.revealed.email) {
+          revealEmailInDom();
+          return;
+        }
+        try {
+          const email = decodeVault(data.profile.contactVault.e);
+          await copyToClipboard(email);
+          emailBtn.textContent = getLocale().ui.copied;
+          emailBtn.classList.add("is-copied");
+          setTimeout(() => {
+            emailBtn.classList.remove("is-copied");
+            syncProtectedContactLabels();
+          }, 1800);
+        } catch (_) {}
+      });
+    }
+
+    if (phoneBtn) {
+      phoneBtn.addEventListener("click", async (e) => {
+        if (e && e.isTrusted === false) return;
+        if (!appState.revealed.phone) {
+          revealPhoneInDom();
+          return;
+        }
+        try {
+          const phoneDisplay = decodeVault(data.profile.contactVault.pd);
+          await copyToClipboard(phoneDisplay);
+          phoneBtn.textContent = getLocale().ui.copied;
+          phoneBtn.classList.add("is-copied");
+          setTimeout(() => {
+            phoneBtn.classList.remove("is-copied");
+            syncProtectedContactLabels();
+          }, 1800);
+        } catch (_) {}
+      });
+    }
+
+    if (sendEmailBtn) {
+      sendEmailBtn.addEventListener("click", (e) => {
+        if (e && e.isTrusted === false) return;
+        const email = revealEmailInDom();
+        if (email) {
+          window.location.href = `mailto:${email}?subject=${encodeURIComponent("Research Inquiry — hamedsangin.cv")}`;
+        }
+      });
+    }
   }
 
   function renderAllSections() {
@@ -1026,7 +1117,7 @@
     initNavigation();
     initLanguageSwitcher();
     initPublicationsSearch();
-    initCopyEmail();
+    initProtectedContacts();
     setLanguage(resolveInitialLang(), { persist: false, updateUrl: false });
     initReveal();
 

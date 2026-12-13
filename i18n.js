@@ -36,6 +36,10 @@ window.SITE_I18N = {
         downloadFullCv: "Download Full CV (PDF)",
         explorePublications: "Explore Publications",
         sendEmail: "Send an Email",
+        emailQuickLink: "Email",
+        revealEmail: "Reveal email",
+        revealPhone: "Reveal phone",
+        botProtectedNote: "Protected against automated bots — click to reveal or email directly.",
         copy: "Copy",
         copied: "Copied ✓",
         cite: "Cite",
@@ -140,7 +144,7 @@ window.SITE_I18N = {
         contactLocationValue: "Bolzano / Bozen, Italy",
         contactProfilesHeading: "Academic & Social Profiles",
         referencesNote:
-          "Academic references from Politecnico di Torino collaborators, Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad, and University of Tehran are included in the PDF CV and available upon request.",
+          "Academic references from Politecnico di Torino collaborators, Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad, and University of Tehran are available upon request.",
         footerTagline: "Bolzano, Italy · Built for fast static hosting"
       },
       researchThemes: [
@@ -405,6 +409,10 @@ window.SITE_I18N = {
         downloadFullCv: "Scarica CV completo (PDF)",
         explorePublications: "Esplora le pubblicazioni",
         sendEmail: "Invia un'email",
+        emailQuickLink: "Email",
+        revealEmail: "Mostra email",
+        revealPhone: "Mostra numero",
+        botProtectedNote: "Protetti dai bot automatici — clicca per visualizzare o scrivere direttamente.",
         copy: "Copia",
         copied: "Copiato ✓",
         cite: "Cita",
@@ -509,7 +517,7 @@ window.SITE_I18N = {
         contactLocationValue: "Bolzano / Bozen, Italia",
         contactProfilesHeading: "Profili accademici e social",
         referencesNote:
-          "Le referenze accademiche (Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad e University of Tehran) sono incluse nel CV PDF e disponibili su richiesta.",
+          "Le referenze accademiche (Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad e University of Tehran) sono disponibili su richiesta.",
         footerTagline: "Bolzano, Italia · Sito statico ad alte prestazioni"
       },
       researchThemes: [
@@ -774,6 +782,10 @@ window.SITE_I18N = {
         downloadFullCv: "Vollständigen CV laden (PDF)",
         explorePublications: "Publikationen ansehen",
         sendEmail: "E-Mail senden",
+        emailQuickLink: "E-Mail",
+        revealEmail: "E-Mail anzeigen",
+        revealPhone: "Nummer anzeigen",
+        botProtectedNote: "Vor automatisierten Bots geschützt — zum Anzeigen oder Schreiben klicken.",
         copy: "Kopieren",
         copied: "Kopiert ✓",
         cite: "Zitieren",
@@ -878,7 +890,7 @@ window.SITE_I18N = {
         contactLocationValue: "Bozen / Bolzano, Italien",
         contactProfilesHeading: "Wissenschaftliche & soziale Profile",
         referencesNote:
-          "Akademische Referenzen (Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad und University of Tehran) sind im PDF-Lebenslauf enthalten und auf Anfrage verfügbar.",
+          "Akademische Referenzen (Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad und University of Tehran) sind auf Anfrage verfügbar.",
         footerTagline: "Bozen, Italien · Optimiert für schnelles Static Hosting"
       },
       researchThemes: [
@@ -1143,6 +1155,10 @@ window.SITE_I18N = {
         downloadFullCv: "Télécharger le CV complet (PDF)",
         explorePublications: "Voir les publications",
         sendEmail: "Envoyer un e-mail",
+        emailQuickLink: "E-mail",
+        revealEmail: "Afficher l'e-mail",
+        revealPhone: "Afficher le numéro",
+        botProtectedNote: "Protégés contre les bots automatisés — cliquez pour afficher ou écrire directement.",
         copy: "Copier",
         copied: "Copié ✓",
         cite: "Citer",
@@ -1247,7 +1263,7 @@ window.SITE_I18N = {
         contactLocationValue: "Bolzano / Bozen, Italie",
         contactProfilesHeading: "Profils académiques et réseaux",
         referencesNote:
-          "Les références académiques (Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad et University of Tehran) figurent dans le CV PDF et sont disponibles sur demande.",
+          "Les références académiques (Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad et University of Tehran) sont disponibles sur demande.",
         footerTagline: "Bolzano, Italie · Site statique haute performance"
       },
       researchThemes: [
@@ -1512,6 +1528,10 @@ window.SITE_I18N = {
         downloadFullCv: "دانلود رزومه کامل (PDF)",
         explorePublications: "مشاهده مقالات و انتشارات",
         sendEmail: "ارسال ایمیل",
+        emailQuickLink: "ایمیل",
+        revealEmail: "نمایش ایمیل",
+        revealPhone: "نمایش شماره",
+        botProtectedNote: "شماره تماس و ایمیل در برابر ربات‌های جمع‌آوری داده محافظت شده‌اند — برای نمایش کلیک کنید.",
         copy: "کپی",
         copied: "کپی شد ✓",
         cite: "استناد",
@@ -1616,7 +1636,7 @@ window.SITE_I18N = {
         contactLocationValue: "بولزانو، ایتالیا",
         contactProfilesHeading: "پروفایل‌های علمی و شبکه‌های اجتماعی",
         referencesNote:
-          "اطلاعات معرف‌های علمی (دانشگاه هنر تهران، دانشگاه آلبورگ، دانشگاه فردوسی مشهد و دانشگاه تهران) در نسخه PDF رزومه موجود است و در صورت درخواست ارائه می‌شود.",
+          "اطلاعات معرف‌های علمی (دانشگاه هنر تهران، دانشگاه آلبورگ، دانشگاه فردوسی مشهد و دانشگاه تهران) در صورت درخواست ارائه می‌شود.",
         footerTagline: "بولزانو، ایتالیا · طراحی‌شده برای میزبانی استاتیک سریع"
       },
       researchThemes: [

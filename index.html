@@ -65,7 +65,6 @@
     "@type": "Person",
     "name": "Hamed Sangin",
     "url": "https://hamedsangin.cv/",
-    "email": "mailto:hamed.sangin@gmail.com",
     "jobTitle": "Trainee Researcher — Nature-based Solutions, Ecosystem Services & Microclimate",
     "worksFor": {
       "@type": "ResearchOrganization",
@@ -137,7 +136,7 @@
           <div class="lang-menu" id="lang-menu" role="menu" aria-label="Language options"></div>
         </div>
 
-        <a class="cv-pill ltr-isolate" id="header-cv-link" href="assets/Hamed_Sangin_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open CV PDF">
+        <a class="cv-pill ltr-isolate" id="header-cv-link" href="assets/Hamed_Sangin_CV.pdf?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open CV PDF">
           CV.pdf
         </a>
 
@@ -183,7 +182,7 @@
         <li><a href="#experience" data-i18n="ui.nav.experience">Experience</a></li>
         <li><a href="#skills" data-i18n="ui.nav.skills">Skills</a></li>
         <li><a href="#contact" data-i18n="ui.nav.contact">Contact</a></li>
-        <li><a href="assets/Hamed_Sangin_CV.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="ui.downloadCv">Download CV (PDF)</span> ↗</a></li>
+        <li><a href="assets/Hamed_Sangin_CV.pdf?v=2" target="_blank" rel="noopener noreferrer"><span data-i18n="ui.downloadCv">Download CV (PDF)</span> ↗</a></li>
       </ul>
       <div class="mobile-lang-bar" id="mobile-lang-bar" role="group" aria-label="Language switcher"></div>
     </nav>
@@ -210,7 +209,7 @@
                 <span data-i18n="ui.explorePublications">Explore Publications</span>
                 <svg class="btn-arrow-dir" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
-              <a href="assets/Hamed_Sangin_CV.pdf" class="btn btn-secondary" id="cta-download-cv" target="_blank" rel="noopener noreferrer">
+              <a href="assets/Hamed_Sangin_CV.pdf?v=2" class="btn btn-secondary" id="cta-download-cv" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                 <span data-i18n="ui.downloadCv">Download CV (PDF)</span>
               </a>
@@ -229,8 +228,8 @@
               <a class="text-link" id="hero-github-link" href="https://github.com/hamedsangin" target="_blank" rel="noopener noreferrer">
                 GitHub <span class="arrow" aria-hidden="true">↗</span>
               </a>
-              <a class="text-link ltr-isolate" id="hero-email-link" href="mailto:hamed.sangin@gmail.com">
-                hamed.sangin@gmail.com
+              <a class="text-link" id="hero-email-link" href="#contact">
+                <span data-i18n="ui.emailQuickLink">Email</span> <span class="arrow-down" aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -440,12 +439,17 @@
             <div class="contact-direct">
               <div class="contact-row">
                 <span class="contact-label" data-i18n="sections.contactEmail">Email</span>
-                <a class="contact-value ltr-isolate" id="contact-email-link" href="mailto:hamed.sangin@gmail.com">hamed.sangin@gmail.com</a>
-                <button type="button" class="copy-inline-btn" id="copy-email-btn" aria-label="Copy email address" data-i18n="ui.copy">Copy</button>
+                <span class="contact-value-slot" id="contact-email-slot">
+                  <span class="contact-masked ltr-isolate">h•••••@•••••.com</span>
+                </span>
+                <button type="button" class="copy-inline-btn" id="reveal-email-btn" data-i18n="ui.revealEmail">Reveal email</button>
               </div>
               <div class="contact-row">
                 <span class="contact-label" data-i18n="sections.contactPhone">Phone</span>
-                <a class="contact-value ltr-isolate" href="tel:+393287823321">(+39) 328 782 3321</a>
+                <span class="contact-value-slot" id="contact-phone-slot">
+                  <span class="contact-masked ltr-isolate">(+39) ••• ••• ••••</span>
+                </span>
+                <button type="button" class="copy-inline-btn" id="reveal-phone-btn" data-i18n="ui.revealPhone">Reveal phone</button>
               </div>
               <div class="contact-row">
                 <span class="contact-label" data-i18n="sections.contactLocation">Location</span>
@@ -453,17 +457,22 @@
               </div>
             </div>
 
+            <p class="bot-shield-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-i18n="ui.botProtectedNote">Protected against automated bots — click to reveal or email directly.</span>
+            </p>
+
             <div class="hero-actions" style="margin-bottom: 0;">
-              <a href="mailto:hamed.sangin@gmail.com?subject=Research%20Inquiry%20%E2%80%94%20hamedsangin.cv" class="btn btn-primary" id="contact-send-email" data-i18n="ui.sendEmail">
+              <button type="button" class="btn btn-primary" id="contact-send-email" data-i18n="ui.sendEmail">
                 Send an Email
-              </a>
-              <a href="assets/Hamed_Sangin_CV.pdf" class="btn btn-secondary" id="contact-download-cv" target="_blank" rel="noopener noreferrer" data-i18n="ui.downloadFullCv">
+              </button>
+              <a href="assets/Hamed_Sangin_CV.pdf?v=2" class="btn btn-secondary" id="contact-download-cv" target="_blank" rel="noopener noreferrer" data-i18n="ui.downloadFullCv">
                 Download Full CV (PDF)
               </a>
             </div>
 
             <p class="references-note" data-i18n="sections.referencesNote">
-              Academic references from Politecnico di Torino collaborators, Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad, and University of Tehran are included in the PDF CV and available upon request.
+              Academic references from Politecnico di Torino collaborators, Tehran University of Art, Aalborg University, Ferdowsi University of Mashhad, and University of Tehran are available upon request.
             </p>
           </div>
 
