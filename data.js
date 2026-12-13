@@ -32,8 +32,10 @@ window.SITE_DATA = {
       researchGate: "https://www.researchgate.net/profile/Hamed-Sangin",
       github: "https://github.com/hamedsangin",
       eurac: "https://www.eurac.edu/en/people/hamed-sangin",
-      // Replace with your direct LinkedIn profile URL (e.g., https://www.linkedin.com/in/your-handle)
-      linkedin: "https://www.linkedin.com/search/results/people/?keywords=Hamed%20Sangin"
+      linkedin: "https://www.linkedin.com/in/hamedsangin",
+      x: "https://x.com/HamedSangin",
+      telegram: "https://t.me/sir_architect",
+      instagram: "https://www.instagram.com/hamed.sangin/"
     }
   },
 

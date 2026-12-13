@@ -714,7 +714,7 @@
       },
       {
         name: "LinkedIn",
-        sub: "Academic & Professional Network",
+        sub: "linkedin.com/in/hamedsangin",
         url: links.linkedin,
         icon: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>'
       },
@@ -729,6 +729,24 @@
         sub: "Institute for Renewable Energy · Bolzano",
         url: links.eurac,
         icon: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>'
+      },
+      {
+        name: "X (Twitter)",
+        sub: "@HamedSangin",
+        url: links.x,
+        icon: '<path d="M4 4l16 16M20 4 4 20"/>'
+      },
+      {
+        name: "Telegram",
+        sub: "@sir_architect",
+        url: links.telegram,
+        icon: '<path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/>'
+      },
+      {
+        name: "Instagram",
+        sub: "@hamed.sangin",
+        url: links.instagram,
+        icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none"/>'
       },
       {
         name: "Food4Rhino Plugins",
