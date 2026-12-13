@@ -303,6 +303,21 @@
       });
     }
 
+    // Reliable smooth scroll-to-top for footer Back to top and header brand links
+    document.querySelectorAll('a[href="#top"]').forEach((topLink) => {
+      topLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        const reduceMotion =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        if (window.location.hash) {
+          try {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          } catch (_) {}
+        }
+      });
+    });
+
     function updateScrollProgress() {
       if (!progressBar) return;
       const scrollTop = window.scrollY;
