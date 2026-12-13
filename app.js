@@ -602,7 +602,7 @@
           <div class="inprep-block">
             <h3 class="subsection-title">${escapeHtml(loc.sections.pubInPrepHeading)}</h3>
             <ol class="inprep-list">
-              ${prep.map((title) => `<li class="pub-title--latin">${escapeHtml(title)}</li>`).join("")}
+              ${prep.map((title) => `<li><span class="pub-title--latin">${escapeHtml(title)}</span></li>`).join("")}
             </ol>
           </div>`
         : "";
