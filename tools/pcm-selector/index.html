@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Climate-Responsive PCM Melting-Point &amp; Building Envelope Advisor (ChameleonPCM) — Hamed Sangin</title>
+  <meta name="description" content="Free interactive Phase Change Material (PCM) melting temperature selector and thermal peak-shaving advisor for building envelopes. Evaluate night-flush solidification recharge, thermal lag, and optimal melting windows — paired with ChameleonPCM for Grasshopper.">
+  <meta name="keywords" content="PCM melting temperature calculator buildings, Phase Change Material envelope advisor, ChameleonPCM Grasshopper, thermal mass peak shaving, building energy efficiency PCM, Hamed Sangin">
+  <meta name="author" content="Hamed Sangin">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hamedsangin.cv/tools/pcm-selector/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hamedsangin.cv">
+  <meta property="og:url" content="https://hamedsangin.cv/tools/pcm-selector/">
+  <meta property="og:title" content="Climate-Responsive PCM Melting-Point &amp; Building Envelope Advisor">
+  <meta property="og:description" content="Calculate optimal Phase Change Material (PCM) melting windows, night-time solidification recharge scores, and 24-hour indoor temperature damping for sustainable buildings.">
+  <meta property="og:image" content="https://hamedsangin.cv/assets/daylight-study.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@HamedSangin">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("hs-theme");
+        var d = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", t || (d ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tools.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Climate-Responsive PCM Envelope Advisor",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://hamedsangin.cv/tools/pcm-selector/",
+    "author": { "@type": "Person", "name": "Hamed Sangin", "url": "https://hamedsangin.cv/" },
+    "description": "Interactive building physics tool recommending optimal Phase Change Material (PCM) melting-point ranges, night-time solidification recharge scores, and 24-hour indoor temperature damping profiles."
+  }
+  </script>
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand" aria-label="Hamed Sangin home">
+        <span class="brand-mark ltr-isolate" aria-hidden="true"><span class="brand-mark-inner">HS</span></span>
+        <span class="brand-text">
+          <span class="brand-name">Hamed Sangin</span>
+          <span class="brand-domain ltr-isolate">hamedsangin.cv</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Tools navigation">
+        <a class="nav-link" href="../../">Portfolio</a>
+        <a class="nav-link" href="../">All Tools</a>
+        <a class="nav-link" href="../epw-analyzer/">EPW Analyzer</a>
+        <a class="nav-link" href="../uhi-pv-estimator/">UHI → PV</a>
+        <a class="nav-link is-active" href="./">PCM Advisor</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cv-pill ltr-isolate" href="../../assets/Hamed_Sangin_CV.pdf?v=2" target="_blank" rel="noopener noreferrer">CV.pdf</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Switch theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tool-subnav" aria-label="Mobile tools navigation">
+    <div class="container tool-subnav-inner">
+      <a class="tool-subnav-link" href="../../">Portfolio</a>
+      <a class="tool-subnav-link" href="../">All Tools</a>
+      <a class="tool-subnav-link" href="../epw-analyzer/">EPW Analyzer</a>
+      <a class="tool-subnav-link" href="../uhi-pv-estimator/">UHI → PV</a>
+      <a class="tool-subnav-link is-active" href="./">PCM Advisor</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">hamedsangin.cv</a><span>/</span>
+          <a href="../">tools</a><span>/</span>
+          <span>pcm-selector</span>
+        </nav>
+        <div class="tool-hero-grid">
+          <div>
+            <p class="eyebrow">Tool 03 · Thermal Mass &amp; ChameleonPCM Companion</p>
+            <h1 class="tool-title">Climate-Responsive PCM Envelope Advisor</h1>
+            <p class="tool-subtitle">
+              Phase Change Materials (PCMs) only deliver real energy and comfort savings when their melting point matches both indoor setpoints and night-time cooling recharge. Tune climate and envelope parameters to estimate the optimal melting window and peak-shaving effect.
+            </p>
+          </div>
+          <div class="tool-meta-badges">
+            <span class="tool-badge tool-badge--accent">ChameleonPCM Companion</span>
+            <span class="tool-badge">Latent Thermal Mass</span>
+            <span class="tool-badge">24h Damping Curve</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-workspace">
+      <div class="container">
+        <div class="tool-grid">
+          <!-- Controls -->
+          <div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Climate Archetypes</h2>
+              </div>
+              <div class="preset-row" id="pcm-presets">
+                <button type="button" class="preset-btn is-active" data-preset="tehran">Semi-Arid (Tehran)</button>
+                <button type="button" class="preset-btn" data-preset="bolzano">Alpine Summer (Bolzano)</button>
+                <button type="button" class="preset-btn" data-preset="desert">Hot-Arid Desert</button>
+                <button type="button" class="preset-btn" data-preset="med">Mediterranean</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Climate &amp; Envelope Parameters</h2>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="pcm-tout-mean">Peak-Season Outdoor Mean Temp</label>
+                  <span class="control-value" id="pcm-tout-mean-val">28.5 °C</span>
+                </div>
+                <input type="range" id="pcm-tout-mean" class="control-range" min="16" max="38" step="0.5" value="28.5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="pcm-swing">Mean Diurnal Temp Swing (ΔT<sub>d</sub>)</label>
+                  <span class="control-value" id="pcm-swing-val">13.0 °C</span>
+                </div>
+                <input type="range" id="pcm-swing" class="control-range" min="4" max="20" step="0.5" value="13">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="pcm-setpoint">Target Indoor Cooling Setpoint</label>
+                  <span class="control-value" id="pcm-setpoint-val">24.5 °C</span>
+                </div>
+                <input type="range" id="pcm-setpoint" class="control-range" min="20" max="28" step="0.5" value="24.5">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="pcm-position">Wall Placement Position</label>
+                <select id="pcm-position" class="control-select">
+                  <option value="interior" selected>Interior Lining (Behind Drywall — Fastest Indoor Coupling)</option>
+                  <option value="mid">Mid-Wall Cavity (Balanced Peak Lag)</option>
+                  <option value="exterior">Exterior Insulation Side (Solar Peak Buffer)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="pcm-nightflush">Night-Flush Ventilation</label>
+                <select id="pcm-nightflush" class="control-select">
+                  <option value="active" selected>Active Night Purge (4–6 ACH when T_out &lt; T_in)</option>
+                  <option value="passive">Natural Cross-Ventilation (2–3 ACH)</option>
+                  <option value="none">Sealed HVAC Only (No Night Purge)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="pcm-thick">PCM Layer Thickness</label>
+                  <span class="control-value" id="pcm-thick-val">15 mm</span>
+                </div>
+                <input type="range" id="pcm-thick" class="control-range" min="5" max="35" step="1" value="15">
+              </div>
+            </div>
+          </div>
+
+          <!-- Outputs -->
+          <div>
+            <div class="kpi-grid" id="pcm-kpis"></div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">24-Hour Indoor Operative Temperature Damping</h2>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>Baseline Envelope</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span>PCM-Integrated</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-soft); border:1px solid var(--accent);"></span>Melting Band</span>
+                </div>
+              </div>
+              <div class="chart-box" id="pcm-curve"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Design Guidance &amp; Solidification Check</h2>
+              </div>
+              <p id="pcm-guidance" style="font-size:0.9rem; line-height:1.68; color:var(--ink-secondary); margin:0;"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="research-callout">
+          <div>
+            <h3 class="research-callout-title">Run Full Hourly CondFD Simulations in Grasshopper with ChameleonPCM</h3>
+            <p class="research-callout-text">
+              This browser advisor provides rapid early-stage pre-sizing. For detailed EnergyPlus Conduction Finite Difference (CondFD) enthalpy-temperature curves and multi-objective optimization, download my free <strong>ChameleonPCM</strong> Grasshopper plugin.
+            </p>
+          </div>
+          <div class="research-callout-actions">
+            <a class="btn btn-primary" href="https://www.food4rhino.com/en/app/chameleonpcm" target="_blank" rel="noopener noreferrer">Download ChameleonPCM ↗</a>
+            <a class="btn btn-secondary" href="../epw-analyzer/">Analyze Your EPW File →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <a href="../../" class="text-link">Hamed Sangin</a> · <span class="footer-meta">hamedsangin.cv/tools/pcm-selector</span></div>
+      <div class="footer-meta">Companion tool to Politecnico di Torino M.Sc. Thesis &amp; ChameleonPCM</div>
+      <a href="../" class="text-link">All Building Science Tools →</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PRESETS = {
+        tehran: { mean: 28.5, swing: 13.0, set: 24.5, pos: "interior", vent: "active", thick: 15 },
+        bolzano: { mean: 23.0, swing: 12.5, set: 24.0, pos: "interior", vent: "passive", thick: 12 },
+        desert: { mean: 33.5, swing: 15.5, set: 25.0, pos: "mid", vent: "active", thick: 20 },
+        med: { mean: 26.0, swing: 9.0, set: 24.5, pos: "interior", vent: "active", thick: 15 }
+      };
+
+      const els = {
+        mean: document.getElementById("pcm-tout-mean"),
+        swing: document.getElementById("pcm-swing"),
+        set: document.getElementById("pcm-setpoint"),
+        pos: document.getElementById("pcm-position"),
+        vent: document.getElementById("pcm-nightflush"),
+        thick: document.getElementById("pcm-thick")
+      };
+
+      function update() {
+        const tMean = parseFloat(els.mean.value);
+        const swing = parseFloat(els.swing.value);
+        const tSet = parseFloat(els.set.value);
+        const pos = els.pos.value;
+        const vent = els.vent.value;
+        const thick = parseFloat(els.thick.value);
+
+        document.getElementById("pcm-tout-mean-val").textContent = `${tMean.toFixed(1)} °C`;
+        document.getElementById("pcm-swing-val").textContent = `${swing.toFixed(1)} °C`;
+        document.getElementById("pcm-setpoint-val").textContent = `${tSet.toFixed(1)} °C`;
+        document.getElementById("pcm-thick-val").textContent = `${thick} mm`;
+
+        const tNightMin = tMean - swing / 2;
+        const tDayMax = tMean + swing / 2;
+
+        // Optimal melting point balances indoor comfort setpoint and outdoor night solidification margin
+        const posShift = pos === "interior" ? 0.5 : pos === "mid" ? 1.8 : 3.2;
+        const ventBonus = vent === "active" ? 1.0 : vent === "passive" ? 0.72 : 0.38;
+        const tmOpt = +(Math.max(21.0, Math.min(31.0, tSet + posShift + (tMean > 30 ? 1.0 : 0)))).toFixed(1);
+        const tmLow = +(tmOpt - 1.5).toFixed(1);
+        const tmHigh = +(tmOpt + 1.5).toFixed(1);
+
+        // Night-time solidification recharge score (needs T_night_min at least 2-3 C below tmOpt)
+        const freezeMargin = tmOpt - tNightMin;
+        const rawRecharge = Math.max(0, Math.min(1, (freezeMargin - 0.5) / 5.5));
+        const rechargePct = Math.round(rawRecharge * (0.45 + 0.55 * ventBonus) * 100);
+
+        // Peak shaving & thermal lag estimates
+        const thickFactor = Math.min(1.25, 0.5 + (thick / 25) * 0.75);
+        const couplingFactor = pos === "interior" ? 1.0 : pos === "mid" ? 0.82 : 0.65;
+        const peakDropC = +(Math.min(4.6, (0.9 + swing * 0.14) * (rechargePct / 100) * thickFactor * couplingFactor)).toFixed(1);
+        const phaseLagHr = +(Math.min(4.5, (1.1 + thick * 0.08) * (pos === "exterior" ? 1.25 : pos === "mid" ? 1.1 : 0.9) * (0.5 + 0.5 * (rechargePct / 100)))).toFixed(1);
+
+        document.getElementById("pcm-kpis").innerHTML = `
+          <div class="kpi-card">
+            <span class="kpi-label">Optimal Melting Window</span>
+            <span class="kpi-value kpi-value--accent">${tmLow}–${tmHigh} °C</span>
+            <span class="kpi-sub">Peak enthalpy T<sub>m</sub> ≈ ${tmOpt} °C</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Night Recharge Score</span>
+            <span class="kpi-value ${rechargePct >= 65 ? "kpi-value--accent" : "kpi-value--warm"}">${rechargePct}%</span>
+            <span class="kpi-sub">Outdoor night min ${tNightMin.toFixed(1)} °C</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Peak Temp Reduction</span>
+            <span class="kpi-value">−${peakDropC} °C</span>
+            <span class="kpi-sub">Free-floating peak shaving</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Thermal Phase Lag</span>
+            <span class="kpi-value">+${phaseLagHr} hrs</span>
+            <span class="kpi-sub">Shift past peak cooling tariff</span>
+          </div>
+        `;
+
+        // 24-hour curve SVG
+        const W = 680;
+        const H = 260;
+        const pad = { top: 20, right: 20, bottom: 32, left: 42 };
+        const cw = W - pad.left - pad.right;
+        const ch = H - pad.top - pad.bottom;
+
+        const basePts = [];
+        const pcmPts = [];
+        const indoorCenter = tSet + Math.max(-1.5, (tMean - tSet) * 0.35);
+        const indoorAmp = Math.max(2.2, swing * 0.34);
+
+        for (let h = 0; h <= 24; h++) {
+          const baseT = indoorCenter - Math.cos(((h - 4) / 24) * Math.PI * 2) * indoorAmp;
+          const lagWave = -Math.cos(((h - 4 - phaseLagHr) / 24) * Math.PI * 2);
+          const dampedAmp = Math.max(0.8, indoorAmp - peakDropC * 0.85);
+          // Flatten slightly inside melting band
+          let pcmT = indoorCenter - peakDropC * 0.22 + lagWave * dampedAmp;
+          if (pcmT > tmLow && pcmT < tmHigh) {
+            pcmT = tmOpt + (pcmT - tmOpt) * 0.62;
+          }
+          basePts.push({ h, t: baseT });
+          pcmPts.push({ h, t: pcmT });
+        }
+
+        const allT = basePts.concat(pcmPts).map((p) => p.t).concat([tmLow - 1, tmHigh + 1]);
+        const minY = Math.floor(Math.min(...allT) / 2) * 2 - 1;
+        const maxY = Math.ceil(Math.max(...allT) / 2) * 2 + 1;
+        const x = (h) => pad.left + (h / 24) * cw;
+        const y = (t) => pad.top + ((maxY - t) / (maxY - minY)) * ch;
+
+        const gridLines = [];
+        for (let t = Math.ceil(minY / 2) * 2; t <= maxY; t += 2) {
+          const yy = y(t);
+          gridLines.push(
+            `<line x1="${pad.left}" y1="${yy.toFixed(1)}" x2="${W - pad.right}" y2="${yy.toFixed(1)}" stroke="var(--border)" stroke-width="1"/>` +
+              `<text x="${pad.left - 8}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" fill="var(--ink-muted)" font-size="10" font-family="var(--font-mono)">${t}°</text>`
+          );
+        }
+
+        const xTicks = [0, 4, 8, 12, 16, 20, 24]
+          .map(
+            (h) =>
+              `<text x="${x(h).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="var(--ink-muted)" font-size="10" font-family="var(--font-mono)">${String(h).padStart(2, "0")}:00</text>`
+          )
+          .join("");
+
+        const meltTop = y(tmHigh);
+        const meltBot = y(tmLow);
+        const meltBand = `<rect x="${pad.left}" y="${meltTop.toFixed(1)}" width="${cw}" height="${Math.max(2, meltBot - meltTop).toFixed(1)}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-dasharray="4 4" stroke-opacity="0.45" stroke-width="1"/>`;
+
+        const basePoly = basePts.map((p) => `${x(p.h).toFixed(1)},${y(p.t).toFixed(1)}`).join(" ");
+        const pcmPoly = pcmPts.map((p) => `${x(p.h).toFixed(1)},${y(p.t).toFixed(1)}`).join(" ");
+
+        document.getElementById("pcm-curve").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="24-Hour Indoor Temperature Damping Curve">
+          ${gridLines.join("")}
+          ${meltBand}
+          <polyline points="${basePoly}" fill="none" stroke="var(--warm)" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <polyline points="${pcmPoly}" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          ${xTicks}
+        </svg>`;
+
+        // Guidance text
+        const verdict =
+          rechargePct >= 70
+            ? `High viability (${rechargePct}% recharge): Outdoor nights cool down to ${tNightMin.toFixed(1)} °C, giving a ${freezeMargin.toFixed(1)} °C solidification margin below T_m = ${tmOpt} °C so the PCM completes a full freeze-melt cycle daily.`
+            : rechargePct >= 45
+            ? `Moderate viability (${rechargePct}% recharge): Night-time solidification is partial. Consider increasing night-purge airflow or selecting a slightly higher melting peak (${(tmOpt + 1.5).toFixed(1)} °C) to prevent permanent daytime liquefaction.`
+            : `Low passive recharge (${rechargePct}%): Night minimums (${tNightMin.toFixed(1)} °C) stay too close to T_m = ${tmOpt} °C. Pair PCM with active night-flush cooling or pre-cooling HVAC schedules; otherwise static exterior shading and high-reflectance finishes will outperform PCM.`;
+
+        document.getElementById("pcm-guidance").textContent =
+          `${verdict} Placing a ${thick} mm PCM layer at the ${pos} plane shifts peak indoor thermal load by approximately +${phaseLagHr} hours and trims free-floating peaks by ~${peakDropC} °C.`;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const themeBtn = document.getElementById("theme-toggle");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", () => {
+            const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("hs-theme", next); } catch (_) {}
+          });
+        }
+
+        Object.values(els).forEach((el) => el.addEventListener("input", update));
+
+        const pBtns = document.querySelectorAll("#pcm-presets .preset-btn");
+        pBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            pBtns.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            els.mean.value = p.mean;
+            els.swing.value = p.swing;
+            els.set.value = p.set;
+            els.pos.value = p.pos;
+            els.vent.value = p.vent;
+            els.thick.value = p.thick;
+            update();
+          });
+        });
+
+        update();
+      });
+    })();
+  </script>
+</body>
+</html>

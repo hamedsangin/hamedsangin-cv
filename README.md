@@ -12,6 +12,7 @@ Zero-build, fast-loading static site ready for **GitHub Pages** or **Cloudflare 
 - `i18n.js` — Complete 5-language localization (`en`, `it`, `de`, `fr`, `fa`) with direct link support (`?lang=en|it|de|fr|fa`)
 - `app.js` — Language & theme switchers, interactive publication tabs/filters/search, one-click citation & email copy, and scroll spy
 - `assets/` — Downloadable CV PDF (`Hamed_Sangin_CV.pdf`) and optimized hero visuals (`daylight-study.webp` / `.jpg`)
+- `tools/` — Zero-install, 100% client-side Building Science Web Tools Lab (`/tools/`, `/tools/epw-analyzer/`, `/tools/uhi-pv-estimator/`, `/tools/pcm-selector/`)
 - `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml`, `favicon.svg` — Static hosting & SEO configuration
 
 ## Updating Content

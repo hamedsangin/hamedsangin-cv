@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Heat Island (UHI) PV Efficiency &amp; Green-Roof Recovery Calculator — Hamed Sangin</title>
+  <meta name="description" content="Free interactive calculator estimating how Urban Heat Island (UHI) temperature rise reduces rooftop and BIPV photovoltaic electricity generation — and how much energy green roofs or cool roofs recover. Based on Energy Reports (2026) research by Hamed Sangin.">
+  <meta name="keywords" content="Urban Heat Island PV efficiency calculator, solar panel temperature loss calculator, BIPV UHI impact, green roof photovoltaic cooling calculator, Energy Reports 2026, Hamed Sangin">
+  <meta name="author" content="Hamed Sangin">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hamedsangin.cv/tools/uhi-pv-estimator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hamedsangin.cv">
+  <meta property="og:url" content="https://hamedsangin.cv/tools/uhi-pv-estimator/">
+  <meta property="og:title" content="Urban Heat Island (UHI) → PV Efficiency &amp; Green-Roof Recovery Calculator">
+  <meta property="og:description" content="Quantify UHI thermal losses on rooftop/BIPV solar arrays and model kWh &amp; CO2 recovery from Nature-based Solutions (green roofs &amp; urban cooling).">
+  <meta property="og:image" content="https://hamedsangin.cv/assets/daylight-study.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@HamedSangin">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("hs-theme");
+        var d = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", t || (d ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tools.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Urban Heat Island (UHI) PV Efficiency & Green-Roof Recovery Calculator",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://hamedsangin.cv/tools/uhi-pv-estimator/",
+    "author": { "@type": "Person", "name": "Hamed Sangin", "url": "https://hamedsangin.cv/" },
+    "description": "Interactive calculator quantifying annual kWh and lifetime PV yield losses caused by Urban Heat Island warming and estimating energy recovery via Nature-based Solutions such as extensive green roofs."
+  }
+  </script>
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand" aria-label="Hamed Sangin home">
+        <span class="brand-mark ltr-isolate" aria-hidden="true"><span class="brand-mark-inner">HS</span></span>
+        <span class="brand-text">
+          <span class="brand-name">Hamed Sangin</span>
+          <span class="brand-domain ltr-isolate">hamedsangin.cv</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Tools navigation">
+        <a class="nav-link" href="../../">Portfolio</a>
+        <a class="nav-link" href="../">All Tools</a>
+        <a class="nav-link" href="../epw-analyzer/">EPW Analyzer</a>
+        <a class="nav-link is-active" href="./">UHI → PV</a>
+        <a class="nav-link" href="../pcm-selector/">PCM Advisor</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cv-pill ltr-isolate" href="../../assets/Hamed_Sangin_CV.pdf?v=2" target="_blank" rel="noopener noreferrer">CV.pdf</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Switch theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tool-subnav" aria-label="Mobile tools navigation">
+    <div class="container tool-subnav-inner">
+      <a class="tool-subnav-link" href="../../">Portfolio</a>
+      <a class="tool-subnav-link" href="../">All Tools</a>
+      <a class="tool-subnav-link" href="../epw-analyzer/">EPW Analyzer</a>
+      <a class="tool-subnav-link is-active" href="./">UHI → PV</a>
+      <a class="tool-subnav-link" href="../pcm-selector/">PCM Advisor</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">hamedsangin.cv</a><span>/</span>
+          <a href="../">tools</a><span>/</span>
+          <span>uhi-pv-estimator</span>
+        </nav>
+        <div class="tool-hero-grid">
+          <div>
+            <p class="eyebrow">Tool 02 · Urban Microclimate, BIPV &amp; Nature-Based Solutions</p>
+            <h1 class="tool-title">UHI → PV Efficiency &amp; Cooling Recovery</h1>
+            <p class="tool-subtitle">
+              Urban Heat Island (UHI) warming raises photovoltaic cell operating temperatures and silently erodes urban solar output. Model annual and 25-year thermal losses across PV technologies — and test how much yield extensive green roofs or urban cooling can recover.
+            </p>
+          </div>
+          <div class="tool-meta-badges">
+            <span class="tool-badge tool-badge--accent">Energy Reports (2026)</span>
+            <span class="tool-badge">PV Thermal Physics</span>
+            <span class="tool-badge">NbS Cooling</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-workspace">
+      <div class="container">
+        <div class="tool-grid">
+          <!-- Controls -->
+          <div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Case Study Presets</h2>
+              </div>
+              <div class="preset-row" id="uhi-presets">
+                <button type="button" class="preset-btn is-active" data-preset="mashhad">Mashhad Case (2026 Paper)</button>
+                <button type="button" class="preset-btn" data-preset="bolzano">Bolzano Biosolar Roof</button>
+                <button type="button" class="preset-btn" data-preset="highrise">Tehran High-Rise BIPV</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">PV Array &amp; Microclimate Inputs</h2>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="pv-capacity">Installed PV Capacity</label>
+                  <span class="control-value" id="pv-capacity-val">13.5 kWp</span>
+                </div>
+                <input type="range" id="pv-capacity" class="control-range" min="1" max="150" step="0.5" value="13.5">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="pv-yield">Baseline Specific Yield (Rural)</label>
+                  <span class="control-value" id="pv-yield-val">1,710 kWh/kWp</span>
+                </div>
+                <input type="range" id="pv-yield" class="control-range" min="800" max="2200" step="10" value="1710">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="pv-tech">PV Cell Technology (γ<sub>P</sub>)</label>
+                <select id="pv-tech" class="control-select">
+                  <option value="0.35" selected>Mono-Si PERC / TOPCon (−0.35 % / °C)</option>
+                  <option value="0.40">Poly-Si Conventional (−0.40 % / °C)</option>
+                  <option value="0.26">HJT / Back-Contact High-Eff. (−0.26 % / °C)</option>
+                  <option value="0.21">Thin-Film CdTe (−0.21 % / °C)</option>
+                  <option value="0.45">Poorly Ventilated BIPV Façade (−0.45 % / °C)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="uhi-delta">Mean Annual UHI Intensity (ΔT<sub>UHI</sub>)</label>
+                  <span class="control-value" id="uhi-delta-val">+2.01 °C</span>
+                </div>
+                <input type="range" id="uhi-delta" class="control-range" min="0.2" max="6.0" step="0.05" value="2.01">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="nbs-cool">NbS / Green-Roof Microclimate Cooling</label>
+                  <span class="control-value" id="nbs-cool-val">−1.20 °C</span>
+                </div>
+                <input type="range" id="nbs-cool" class="control-range" min="0" max="3.5" step="0.05" value="1.20">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="grid-co2">Grid Emission Factor</label>
+                  <span class="control-value" id="grid-co2-val">0.42 kg CO₂/kWh</span>
+                </div>
+                <input type="range" id="grid-co2" class="control-range" min="0.10" max="0.80" step="0.02" value="0.42">
+              </div>
+            </div>
+          </div>
+
+          <!-- Results & Charts -->
+          <div>
+            <div class="kpi-grid" id="uhi-kpis"></div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Annual Generation Comparison (kWh / yr)</h2>
+                <span class="panel-hint">Rural Baseline vs. UHI vs. UHI + NbS Cooling</span>
+              </div>
+              <div class="chart-box" id="uhi-bar-chart"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Sensitivity: UHI Thermal Loss Across PV Technologies</h2>
+                <span class="panel-hint">At current ΔT<sub>UHI</sub> &amp; capacity</span>
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table" id="tech-compare-table">
+                  <thead>
+                    <tr>
+                      <th>PV Technology</th>
+                      <th>γ<sub>P</sub> (%/°C)</th>
+                      <th>Relative Loss</th>
+                      <th>Annual Loss (kWh)</th>
+                      <th>25-Yr Loss (MWh)</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Engineering Interpretation</h2>
+              </div>
+              <p id="uhi-insight" style="font-size:0.89rem; line-height:1.68; color:var(--ink-secondary); margin:0;"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="research-callout">
+          <div>
+            <h3 class="research-callout-title">Related Peer-Reviewed Research (Q1 — Energy Reports, 2026)</h3>
+            <p class="research-callout-text">
+              Golzarroshan, S., <strong>Sangin, H.</strong>, Yazdibahri, S., &amp; Alier Forment, M. (2026). <em>Unveiling the Impact of Urban Heat Island (UHI) Effect on Photovoltaic Panel Efficiency: A Case Study in Mashhad, Iran.</em> Energy Reports, 15, 109044.
+            </p>
+          </div>
+          <div class="research-callout-actions">
+            <a class="btn btn-primary" href="https://doi.org/10.1016/j.egyr.2026.109044" target="_blank" rel="noopener noreferrer">Read Q1 Paper (DOI) ↗</a>
+            <button type="button" class="btn btn-secondary" id="cite-uhi-btn">Copy Citation</button>
+            <a class="btn btn-secondary" href="../pcm-selector/">Next: PCM Advisor →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <a href="../../" class="text-link">Hamed Sangin</a> · <span class="footer-meta">hamedsangin.cv/tools/uhi-pv-estimator</span></div>
+      <div class="footer-meta">Based on Ross/NOCT PV thermal shift model &amp; Energy Reports (2026)</div>
+      <a href="../" class="text-link">All Building Science Tools →</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PRESETS = {
+        mashhad: { cap: 13.5, yld: 1710, tech: "0.35", uhi: 2.01, nbs: 1.20, co2: 0.56 },
+        bolzano: { cap: 25.0, yld: 1280, tech: "0.26", uhi: 1.65, nbs: 1.35, co2: 0.28 },
+        highrise: { cap: 60.0, yld: 1480, tech: "0.45", uhi: 2.85, nbs: 1.10, co2: 0.56 }
+      };
+
+      const TECHS = [
+        { name: "Thin-Film CdTe", gamma: 0.21 },
+        { name: "HJT / Back-Contact", gamma: 0.26 },
+        { name: "Mono-Si PERC / TOPCon", gamma: 0.35 },
+        { name: "Poly-Si Conventional", gamma: 0.40 },
+        { name: "Low-Ventilation BIPV Façade", gamma: 0.45 }
+      ];
+
+      const els = {
+        cap: document.getElementById("pv-capacity"),
+        yld: document.getElementById("pv-yield"),
+        tech: document.getElementById("pv-tech"),
+        uhi: document.getElementById("uhi-delta"),
+        nbs: document.getElementById("nbs-cool"),
+        co2: document.getElementById("grid-co2")
+      };
+
+      function update() {
+        const cap = parseFloat(els.cap.value);
+        const yld = parseFloat(els.yld.value);
+        const gamma = parseFloat(els.tech.value); // % per C
+        const uhi = parseFloat(els.uhi.value);
+        const nbs = Math.min(uhi, parseFloat(els.nbs.value));
+        const co2Factor = parseFloat(els.co2.value);
+
+        document.getElementById("pv-capacity-val").textContent = `${cap.toFixed(1)} kWp`;
+        document.getElementById("pv-yield-val").textContent = `${Math.round(yld).toLocaleString()} kWh/kWp`;
+        document.getElementById("uhi-delta-val").textContent = `+${uhi.toFixed(2)} °C`;
+        document.getElementById("nbs-cool-val").textContent = `−${parseFloat(els.nbs.value).toFixed(2)} °C`;
+        document.getElementById("grid-co2-val").textContent = `${co2Factor.toFixed(2)} kg CO₂/kWh`;
+
+        const baseKwh = cap * yld;
+        const relLossPct = gamma * uhi;
+        const uhiLossKwh = baseKwh * (relLossPct / 100);
+        const uhiKwh = baseKwh - uhiLossKwh;
+
+        const residualDelta = Math.max(0, uhi - nbs);
+        const mitigatedKwh = baseKwh * (1 - (gamma * residualDelta) / 100);
+        const recoveredKwh = mitigatedKwh - uhiKwh;
+        const recoveredPctOfLoss = uhiLossKwh > 0 ? Math.round((recoveredKwh / uhiLossKwh) * 100) : 0;
+
+        // 25-year cumulative with typical 0.5%/yr linear PV degradation factor (~0.94 avg)
+        const lifeLossMwh = (uhiLossKwh * 25 * 0.94) / 1000;
+        const recoveredCo2Kg = Math.round(recoveredKwh * co2Factor);
+
+        document.getElementById("uhi-kpis").innerHTML = `
+          <div class="kpi-card">
+            <span class="kpi-label">UHI Yield Penalty</span>
+            <span class="kpi-value kpi-value--warm">−${relLossPct.toFixed(2)}%</span>
+            <span class="kpi-sub">−${Math.round(uhiLossKwh).toLocaleString()} kWh / yr lost</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">25-Year UHI Loss</span>
+            <span class="kpi-value">${lifeLossMwh.toFixed(1)} MWh</span>
+            <span class="kpi-sub">Incl. 0.5%/yr PV degradation</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">NbS Energy Recovered</span>
+            <span class="kpi-value kpi-value--accent">+${Math.round(recoveredKwh).toLocaleString()}</span>
+            <span class="kpi-sub">kWh/yr (${recoveredPctOfLoss}% of UHI penalty)</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Recovered CO₂ Offset</span>
+            <span class="kpi-value">${recoveredCo2Kg.toLocaleString()} kg</span>
+            <span class="kpi-sub">CO₂ avoided annually via cooling</span>
+          </div>
+        `;
+
+        // Horizontal comparison SVG chart
+        const W = 640;
+        const H = 188;
+        const maxBar = baseKwh * 1.04;
+        const rows = [
+          { label: "Rural Baseline (No UHI)", val: baseKwh, color: "var(--ink-muted)" },
+          { label: `Urban Heat Island (+${uhi.toFixed(2)}°C)`, val: uhiKwh, color: "var(--warm)" },
+          { label: `UHI + Green/Cool Roof (−${nbs.toFixed(2)}°C)`, val: mitigatedKwh, color: "var(--accent)" }
+        ];
+        const barLeft = 218;
+        const barMaxW = W - barLeft - 95;
+
+        document.getElementById("uhi-bar-chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="PV Generation Comparison">
+          ${rows
+            .map((r, i) => {
+              const y = 24 + i * 54;
+              const bw = Math.max(8, (r.val / maxBar) * barMaxW);
+              return `
+                <text x="${barLeft - 12}" y="${y + 18}" text-anchor="end" fill="var(--ink-secondary)" font-size="11.5" font-family="var(--font-sans)">${r.label}</text>
+                <rect x="${barLeft}" y="${y + 2}" width="${barMaxW}" height="24" rx="4" fill="var(--bg-subtle)"/>
+                <rect x="${barLeft}" y="${y + 2}" width="${bw.toFixed(1)}" height="24" rx="4" fill="${r.color}"/>
+                <text x="${(barLeft + bw + 8).toFixed(1)}" y="${y + 18}" fill="var(--ink)" font-size="11.5" font-weight="600" font-family="var(--font-mono)">${Math.round(r.val).toLocaleString()} kWh</text>
+              `;
+            })
+            .join("")}
+        </svg>`;
+
+        // Sensitivity table
+        const tbody = document.querySelector("#tech-compare-table tbody");
+        tbody.innerHTML = TECHS.map((t) => {
+          const rLoss = t.gamma * uhi;
+          const aLoss = baseKwh * (rLoss / 100);
+          const lLoss = (aLoss * 25 * 0.94) / 1000;
+          const isCur = Math.abs(t.gamma - gamma) < 0.005;
+          return `<tr style="${isCur ? "background:var(--accent-soft);font-weight:600;" : ""}">
+            <td>${t.name}${isCur ? " (Selected)" : ""}</td>
+            <td>−${t.gamma.toFixed(2)}%</td>
+            <td>−${rLoss.toFixed(2)}%</td>
+            <td>−${Math.round(aLoss).toLocaleString()} kWh</td>
+            <td>−${lLoss.toFixed(2)} MWh</td>
+          </tr>`;
+        }).join("");
+
+        // Engineering interpretation
+        document.getElementById("uhi-insight").textContent =
+          `Under a +${uhi.toFixed(2)} °C Urban Heat Island shift, this ${cap.toFixed(1)} kWp array drops from ${Math.round(baseKwh).toLocaleString()} to ${Math.round(uhiKwh).toLocaleString()} kWh/yr (−${relLossPct.toFixed(2)}%). Coupling the roof with Nature-based Solutions (such as a biosolar extensive green roof delivering −${nbs.toFixed(2)} °C microclimate cooling) recovers ${Math.round(recoveredKwh).toLocaleString()} kWh/yr — offsetting ${recoveredPctOfLoss}% of UHI-induced thermal losses while simultaneously reducing building roof heat gain.`;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const themeBtn = document.getElementById("theme-toggle");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", () => {
+            const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("hs-theme", next); } catch (_) {}
+          });
+        }
+
+        Object.values(els).forEach((el) => el.addEventListener("input", update));
+
+        const pBtns = document.querySelectorAll("#uhi-presets .preset-btn");
+        pBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            pBtns.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            els.cap.value = p.cap;
+            els.yld.value = p.yld;
+            els.tech.value = p.tech;
+            els.uhi.value = p.uhi;
+            els.nbs.value = p.nbs;
+            els.co2.value = p.co2;
+            update();
+          });
+        });
+
+        const citeBtn = document.getElementById("cite-uhi-btn");
+        if (citeBtn) {
+          citeBtn.addEventListener("click", async () => {
+            const cit = 'Golzarroshan, S., Sangin, H., Yazdibahri, S., & Alier Forment, M. (2026). "Unveiling the Impact of Urban Heat Island (UHI) Effect on Photovoltaic Panel Efficiency: A Case Study in Mashhad, Iran." Energy Reports, 15, 109044. https://doi.org/10.1016/j.egyr.2026.109044';
+            try {
+              await navigator.clipboard.writeText(cit);
+              citeBtn.textContent = "Copied ✓";
+              setTimeout(() => { citeBtn.textContent = "Copy Citation"; }, 1800);
+            } catch (_) {}
+          });
+        }
+
+        update();
+      });
+    })();
+  </script>
+</body>
+</html>

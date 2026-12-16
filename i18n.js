@@ -27,6 +27,7 @@ window.SITE_I18N = {
         nav: {
           about: "About",
           research: "Research",
+          tools: "Tools",
           publications: "Publications",
           experience: "Experience",
           skills: "Skills",
@@ -37,6 +38,7 @@ window.SITE_I18N = {
         explorePublications: "Explore Publications",
         sendEmail: "Send an Email",
         emailQuickLink: "Email",
+        webToolsQuickLink: "Web Tools",
         revealEmail: "Reveal email",
         revealPhone: "Reveal phone",
         botProtectedNote: "Protected against automated bots — click to reveal or email directly.",
@@ -111,6 +113,11 @@ window.SITE_I18N = {
           "Bridging environmental physics, parametric architecture, and data-driven simulation to evaluate low-carbon, human-centered urban and building systems.",
         researchThemesHeading: "Core Research Directions",
         projectsHeading: "Software Tools, Open Datasets & Featured Projects",
+        labBannerKicker: "Interactive Web Lab · Free Browser Tools",
+        labBannerTitle: "Open Building Science Calculators",
+        labBannerDesc:
+          "Inspect EnergyPlus (.epw) weather files, quantify Urban Heat Island (UHI) impacts on PV yield & green-roof cooling recovery, and select climate-responsive PCM melting ranges — 100% locally in your browser.",
+        labBannerCta: "Open Tools Lab",
         pubKicker: "02 / Publications",
         pubTitle: "Scholarly Output",
         pubSubtitle:
@@ -400,6 +407,7 @@ window.SITE_I18N = {
         nav: {
           about: "Profilo",
           research: "Ricerca",
+          tools: "Strumenti",
           publications: "Pubblicazioni",
           experience: "Esperienza",
           skills: "Competenze",
@@ -410,6 +418,7 @@ window.SITE_I18N = {
         explorePublications: "Esplora le pubblicazioni",
         sendEmail: "Invia un'email",
         emailQuickLink: "Email",
+        webToolsQuickLink: "Strumenti Web",
         revealEmail: "Mostra email",
         revealPhone: "Mostra numero",
         botProtectedNote: "Protetti dai bot automatici — clicca per visualizzare o scrivere direttamente.",
@@ -484,6 +493,11 @@ window.SITE_I18N = {
           "Integrazione di fisica tecnica ambientale, architettura parametrica e simulazione data-driven per sistemi urbani ed edilizi a basse emissioni e centrati sull'uomo.",
         researchThemesHeading: "Linee di ricerca principali",
         projectsHeading: "Software, dataset aperti e progetti in evidenza",
+        labBannerKicker: "Laboratorio Web Interattivo · Strumenti Gratuiti",
+        labBannerTitle: "Calcolatori Aperti per la Fisica dell'Edificio",
+        labBannerDesc:
+          "Analizza file climatici EnergyPlus (.epw), quantifica l'impatto dell'Isola di Calore Urbana (UHI) sulla resa fotovoltaica e dimensiona involucri con PCM — 100% nel browser.",
+        labBannerCta: "Apri il Laboratorio",
         pubKicker: "02 / Pubblicazioni",
         pubTitle: "Produzione scientifica",
         pubSubtitle:
@@ -773,6 +787,7 @@ window.SITE_I18N = {
         nav: {
           about: "Über mich",
           research: "Forschung",
+          tools: "Tools",
           publications: "Publikationen",
           experience: "Werdegang",
           skills: "Kompetenzen",
@@ -783,6 +798,7 @@ window.SITE_I18N = {
         explorePublications: "Publikationen ansehen",
         sendEmail: "E-Mail senden",
         emailQuickLink: "E-Mail",
+        webToolsQuickLink: "Web-Tools",
         revealEmail: "E-Mail anzeigen",
         revealPhone: "Nummer anzeigen",
         botProtectedNote: "Vor automatisierten Bots geschützt — zum Anzeigen oder Schreiben klicken.",
@@ -857,6 +873,11 @@ window.SITE_I18N = {
           "Verbindung von Bauphysik, parametrischer Architektur und datengetriebener Simulation für CO₂-arme, menschenzentrierte Stadt- und Gebäudesysteme.",
         researchThemesHeading: "Zentrale Forschungsfelder",
         projectsHeading: "Softwaretools, offene Datensätze & ausgewählte Projekte",
+        labBannerKicker: "Interaktives Web-Labor · Kostenlose Tools",
+        labBannerTitle: "Offene Bauphysik- & Simulations-Tools",
+        labBannerDesc:
+          "EnergyPlus-Wetterdateien (.epw) analysieren, UHI-Effekte auf PV-Erträge und Gründach-Kühlung berechnen sowie klimagerechte PCM-Hüllen auslegen — 100 % lokal im Browser.",
+        labBannerCta: "Zum Web-Labor",
         pubKicker: "02 / Publikationen",
         pubTitle: "Wissenschaftliche Veröffentlichungen",
         pubSubtitle:
@@ -1146,6 +1167,7 @@ window.SITE_I18N = {
         nav: {
           about: "À propos",
           research: "Recherche",
+          tools: "Outils",
           publications: "Publications",
           experience: "Parcours",
           skills: "Compétences",
@@ -1156,6 +1178,7 @@ window.SITE_I18N = {
         explorePublications: "Voir les publications",
         sendEmail: "Envoyer un e-mail",
         emailQuickLink: "E-mail",
+        webToolsQuickLink: "Outils Web",
         revealEmail: "Afficher l'e-mail",
         revealPhone: "Afficher le numéro",
         botProtectedNote: "Protégés contre les bots automatisés — cliquez pour afficher ou écrire directement.",
@@ -1230,6 +1253,11 @@ window.SITE_I18N = {
           "Relier physique environnementale, architecture paramétrique et simulation orientée données pour des bâtiments et espaces urbains bas carbone centrés sur l'humain.",
         researchThemesHeading: "Axes de recherche principaux",
         projectsHeading: "Logiciels, jeux de données ouverts et projets phares",
+        labBannerKicker: "Laboratoire Web Interactif · Outils Gratuits",
+        labBannerTitle: "Calculateurs Ouverts en Physique du Bâtiment",
+        labBannerDesc:
+          "Analysez des fichiers météo EnergyPlus (.epw), quantifiez l'effet d'îlot de chaleur urbain (ICU) sur le photovoltaïque et dimensionnez des enveloppes PCM — 100 % dans le navigateur.",
+        labBannerCta: "Ouvrir le laboratoire",
         pubKicker: "02 / Publications",
         pubTitle: "Production scientifique",
         pubSubtitle:
@@ -1519,6 +1547,7 @@ window.SITE_I18N = {
         nav: {
           about: "درباره من",
           research: "پژوهش و پروژه‌ها",
+          tools: "ابزارها",
           publications: "انتشارات",
           experience: "سوابق",
           skills: "مهارت‌ها",
@@ -1529,6 +1558,7 @@ window.SITE_I18N = {
         explorePublications: "مشاهده مقالات و انتشارات",
         sendEmail: "ارسال ایمیل",
         emailQuickLink: "ایمیل",
+        webToolsQuickLink: "ابزارهای وب",
         revealEmail: "نمایش ایمیل",
         revealPhone: "نمایش شماره",
         botProtectedNote: "شماره تماس و ایمیل در برابر ربات‌های جمع‌آوری داده محافظت شده‌اند — برای نمایش کلیک کنید.",
@@ -1603,6 +1633,11 @@ window.SITE_I18N = {
           "پیوند فیزیک محیط‌زیست، معماری پارامتریک و شبیه‌سازی داده‌محور برای ارزیابی سامانه‌های شهری و ساختمانی کم‌کربن و انسان‌محور.",
         researchThemesHeading: "علایق و محورهای اصلی پژوهش",
         projectsHeading: "افزونه‌ها، مجموعه‌داده‌های باز و پروژه‌های شاخص",
+        labBannerKicker: "آزمایشگاه آنلاین · ابزارهای رایگان شبیه‌سازی",
+        labBannerTitle: "ابزارهای تعاملی فیزیک ساختمان و اقلیم",
+        labBannerDesc:
+          "تحلیل آنلاین فایل‌های اقلیمی EnergyPlus (EPW)، محاسبه اثر جزیره حرارتی شهری (UHI) بر راندمان پنل‌های خورشیدی و انتخاب دمای ذوب PCM — کاملاً رایگان و مستقیم در مرورگر.",
+        labBannerCta: "ورود به آزمایشگاه ابزارها",
         pubKicker: "۰۲ / انتشارات علمی",
         pubTitle: "مقالات، کنفرانس‌ها و کتاب‌ها",
         pubSubtitle:

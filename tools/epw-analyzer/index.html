@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online EPW Weather File Analyzer &amp; Viewer (EnergyPlus / Ladybug) — Hamed Sangin</title>
+  <meta name="description" content="Free, zero-install browser tool to inspect EnergyPlus (.epw) weather files. Visualize monthly dry-bulb temperatures, GHI/DNI solar irradiation, 16-sector wind rose, ASHRAE 55 adaptive comfort hours, HDD/CDD, and export CSV/JSON locally.">
+  <meta name="keywords" content="EPW weather file viewer online, EnergyPlus EPW analyzer, EPW climate chart, Ladybug Tools EPW reader, wind rose EPW online, HDD CDD calculator, ASHRAE 55 comfort, Hamed Sangin">
+  <meta name="author" content="Hamed Sangin">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hamedsangin.cv/tools/epw-analyzer/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hamedsangin.cv">
+  <meta property="og:url" content="https://hamedsangin.cv/tools/epw-analyzer/">
+  <meta property="og:title" content="Free Online EPW Weather File Analyzer &amp; Climate Dashboard">
+  <meta property="og:description" content="Drop any EnergyPlus .epw weather file into your browser for instant temperature, solar irradiation, wind rose, HDD/CDD, and ASHRAE 55 comfort analysis — 100% private &amp; client-side.">
+  <meta property="og:image" content="https://hamedsangin.cv/assets/daylight-study.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@HamedSangin">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("hs-theme");
+        var d = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", t || (d ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tools.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EPW Weather File Analyzer",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://hamedsangin.cv/tools/epw-analyzer/",
+    "author": { "@type": "Person", "name": "Hamed Sangin", "url": "https://hamedsangin.cv/" },
+    "description": "Free client-side EnergyPlus (.epw) weather file analyzer generating monthly dry-bulb temperature envelopes, GHI/DNI solar irradiation charts, 16-direction wind roses, HDD/CDD, ASHRAE 55 adaptive comfort ratios, and CSV/JSON exports."
+  }
+  </script>
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand" aria-label="Hamed Sangin home">
+        <span class="brand-mark ltr-isolate" aria-hidden="true"><span class="brand-mark-inner">HS</span></span>
+        <span class="brand-text">
+          <span class="brand-name">Hamed Sangin</span>
+          <span class="brand-domain ltr-isolate">hamedsangin.cv</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Tools navigation">
+        <a class="nav-link" href="../../">Portfolio</a>
+        <a class="nav-link" href="../">All Tools</a>
+        <a class="nav-link is-active" href="./">EPW Analyzer</a>
+        <a class="nav-link" href="../uhi-pv-estimator/">UHI → PV</a>
+        <a class="nav-link" href="../pcm-selector/">PCM Advisor</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cv-pill ltr-isolate" href="../../assets/Hamed_Sangin_CV.pdf?v=2" target="_blank" rel="noopener noreferrer">CV.pdf</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Switch theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tool-subnav" aria-label="Mobile tools navigation">
+    <div class="container tool-subnav-inner">
+      <a class="tool-subnav-link" href="../../">Portfolio</a>
+      <a class="tool-subnav-link" href="../">All Tools</a>
+      <a class="tool-subnav-link is-active" href="./">EPW Analyzer</a>
+      <a class="tool-subnav-link" href="../uhi-pv-estimator/">UHI → PV</a>
+      <a class="tool-subnav-link" href="../pcm-selector/">PCM Advisor</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">hamedsangin.cv</a><span>/</span>
+          <a href="../">tools</a><span>/</span>
+          <span>epw-analyzer</span>
+        </nav>
+        <div class="tool-hero-grid">
+          <div>
+            <p class="eyebrow">Tool 01 · Building Performance Simulation &amp; Climate Data</p>
+            <h1 class="tool-title">EPW Weather File Analyzer</h1>
+            <p class="tool-subtitle">
+              Drop any standard EnergyPlus <code>.epw</code> weather file into your browser to parse all 8,760 hourly records locally — inspecting monthly temperatures, solar irradiation, 16-direction wind rose, HDD/CDD, and ASHRAE 55 adaptive comfort without installing desktop software.
+            </p>
+          </div>
+          <div class="tool-meta-badges">
+            <span class="tool-badge tool-badge--accent">8,760-Hour Parser</span>
+            <span class="tool-badge">Zero Upload · Private</span>
+            <span class="tool-badge">CSV / JSON Export</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-workspace">
+      <div class="container">
+        <div class="tool-grid">
+          <!-- Left Controls Panel -->
+          <div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">1. Load Climate File</h2>
+                <span class="panel-hint" id="epw-source-tag">Sample Preset</span>
+              </div>
+
+              <div class="dropzone" id="epw-dropzone">
+                <input type="file" id="epw-file-input" accept=".epw,.txt,.csv" aria-label="Upload EnergyPlus EPW weather file">
+                <p class="dropzone-title">Drop an <code>.epw</code> file here or click to browse</p>
+                <p class="dropzone-sub">Runs 100% locally in your browser · EnergyPlus TMY / TMYx / ITMY</p>
+              </div>
+              <p id="epw-status" class="panel-hint" style="margin-top: 0.65rem;" aria-live="polite"></p>
+
+              <div class="control-group" style="margin-top: 1.1rem;">
+                <span class="control-label">Or load a sample 8,760-hr climate</span>
+                <div class="preset-row" id="epw-presets">
+                  <button type="button" class="preset-btn is-active" data-preset="bolzano">Bolzano, IT</button>
+                  <button type="button" class="preset-btn" data-preset="turin">Turin, IT</button>
+                  <button type="button" class="preset-btn" data-preset="tehran">Tehran, IR</button>
+                  <button type="button" class="preset-btn" data-preset="mashhad">Mashhad, IR</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">2. Station Metadata</h2>
+              </div>
+              <div id="station-meta" style="display:flex; flex-direction:column; gap:0.45rem; font-size:0.86rem;"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">3. Degree-Day Bases &amp; Export</h2>
+              </div>
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="hdd-base">Heating Base (HDD)</label>
+                  <span class="control-value" id="hdd-base-val">18.0 °C</span>
+                </div>
+                <input type="range" id="hdd-base" class="control-range" min="12" max="22" step="0.5" value="18">
+              </div>
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="cdd-base">Cooling Base (CDD)</label>
+                  <span class="control-value" id="cdd-base-val">22.0 °C</span>
+                </div>
+                <input type="range" id="cdd-base" class="control-range" min="18" max="28" step="0.5" value="22">
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.1rem;">
+                <button type="button" class="btn btn-primary" id="export-csv-btn" style="padding:0.55rem 0.95rem; font-size:0.82rem;">Download CSV</button>
+                <button type="button" class="btn btn-secondary" id="export-json-btn" style="padding:0.55rem 0.95rem; font-size:0.82rem;">Download JSON</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Passive &amp; PCM Diagnosis</h2>
+              </div>
+              <p id="climate-diagnosis" style="font-size:0.87rem; line-height:1.65; color:var(--ink-secondary); margin:0;"></p>
+            </div>
+          </div>
+
+          <!-- Right Visualizations Panel -->
+          <div>
+            <div class="kpi-grid" id="epw-kpis"></div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Monthly Dry-Bulb Temperature &amp; Comfort Band</h2>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-soft); border:1px solid var(--accent);"></span>Extreme Min–Max</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span>Monthly Mean</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>Adaptive Comfort</span>
+                </div>
+              </div>
+              <div class="chart-box" id="temp-chart"></div>
+            </div>
+
+            <div class="charts-split">
+              <div class="panel" style="margin-top:0;">
+                <div class="panel-header">
+                  <h2 class="panel-title">Monthly Solar Irradiation</h2>
+                  <div class="legend-row">
+                    <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>GHI</span>
+                    <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span>DNI</span>
+                  </div>
+                </div>
+                <div class="chart-box" id="solar-chart"></div>
+              </div>
+
+              <div class="panel" style="margin-top:0;">
+                <div class="panel-header">
+                  <h2 class="panel-title">16-Sector Wind Rose</h2>
+                  <span class="panel-hint" id="wind-calm-hint">Calm %</span>
+                </div>
+                <div class="chart-box" id="wind-rose"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Monthly Climate Summary Table</h2>
+                <span class="panel-hint">12-Month Normals</span>
+              </div>
+              <div class="data-table-wrap">
+                <table class="data-table" id="monthly-table">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>Mean °C</th>
+                      <th>Min / Max °C</th>
+                      <th>Diurnal ΔT</th>
+                      <th>RH %</th>
+                      <th>GHI kWh/m²</th>
+                      <th>DNI kWh/m²</th>
+                      <th>Wind m/s</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="research-callout">
+          <div>
+            <h3 class="research-callout-title">Need EPW Files or Native Grasshopper Workflows?</h3>
+            <p class="research-callout-text">
+              Download 74 curated Iranian city EPW files from my open-source <strong>ITMY</strong> repository, or use <strong>BPSimulation Weather File Tools</strong> directly inside Rhino/Grasshopper.
+            </p>
+          </div>
+          <div class="research-callout-actions">
+            <a class="btn btn-primary" href="https://www.food4rhino.com/en/app/bpsimulation-weather-file-tools" target="_blank" rel="noopener noreferrer">BPSimulation Plugin ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/hamedsangin/ITMY" target="_blank" rel="noopener noreferrer">74-City Iran EPW (ITMY) ↗</a>
+            <a class="btn btn-secondary" href="../pcm-selector/">Next: PCM Advisor →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <a href="../../" class="text-link">Hamed Sangin</a> · <span class="footer-meta">hamedsangin.cv/tools/epw-analyzer</span></div>
+      <div class="footer-meta">100% browser-side EnergyPlus .epw parser</div>
+      <a href="../" class="text-link">All Building Science Tools →</a>
+    </div>
+  </footer>
+
+  <script src="epw.js" defer></script>
+</body>
+</html>
