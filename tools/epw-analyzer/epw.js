@@ -745,8 +745,16 @@
       });
     }
 
-    // Boot default preset (Bolzano)
-    currentDataset = synthesizePreset("bolzano");
+    // Boot preset from ?preset= URL query param (defaults to Bolzano)
+    let initialPreset = "bolzano";
+    try {
+      const q = (new URLSearchParams(window.location.search).get("preset") || "").toLowerCase();
+      if (PRESETS[q]) initialPreset = q;
+    } catch (_) {}
+    presetBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.preset === initialPreset));
+    currentDataset = synthesizePreset(initialPreset);
+    const statusBoot = document.getElementById("epw-status");
+    if (statusBoot) statusBoot.textContent = `Loaded ${currentDataset.meta.city} sample (8,760 hourly rows).`;
     renderAll();
   });
 })();

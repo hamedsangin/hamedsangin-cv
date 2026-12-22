@@ -14,6 +14,11 @@
 - [Urban Heat Island (UHI) → PV Efficiency & Green-Roof Recovery Calculator](https://hamedsangin.cv/tools/uhi-pv-estimator/): Estimate rooftop and BIPV electricity generation losses under Urban Heat Island warming and kWh/CO₂ recovery from biosolar green roofs (companion to *Energy Reports*, 2026, DOI 10.1016/j.egyr.2026.109044).
 - [Climate-Responsive PCM Envelope Advisor](https://hamedsangin.cv/tools/pcm-selector/): Select optimal Phase Change Material (PCM) melting-point windows, night-time solidification recharge scores, peak temperature shaving, and 24-hour indoor temperature damping (companion to *ChameleonPCM*).
 
+## Dedicated City EPW Weather File Profiles (Italy & Iran)
+- [All City EPW Profiles Hub](https://hamedsangin.cv/epw/): 12-month temperature & solar charts, HDD/CDD, and EnergyPlus downloads.
+- [Bolzano / Bozen EPW (WMO 160200, Italy)](https://hamedsangin.cv/epw/bolzano/) · [Turin / Torino EPW (WMO 160590, Italy)](https://hamedsangin.cv/epw/turin/)
+- [Mashhad EPW (WMO 40745)](https://hamedsangin.cv/epw/mashhad/) · [Tehran EPW (WMO 40754)](https://hamedsangin.cv/epw/tehran/) · [Isfahan EPW (WMO 40800)](https://hamedsangin.cv/epw/isfahan/) · [Shiraz EPW (WMO 40848)](https://hamedsangin.cv/epw/shiraz/) · [Tabriz EPW (WMO 40706)](https://hamedsangin.cv/epw/tabriz/) · [Yazd EPW (WMO 40821)](https://hamedsangin.cv/epw/yazd/) · [Ahvaz EPW](https://hamedsangin.cv/epw/ahvaz/) · [Rasht EPW](https://hamedsangin.cv/epw/rasht/) · [Bandar Abbas EPW](https://hamedsangin.cv/epw/bandar-abbas/) · [Kerman EPW](https://hamedsangin.cv/epw/kerman/) · [Kermanshah EPW](https://hamedsangin.cv/epw/kermanshah/) · [Kish Island EPW](https://hamedsangin.cv/epw/kish/) · [Hamadan EPW](https://hamedsangin.cv/epw/hamedan/) · [Sanandaj EPW](https://hamedsangin.cv/epw/sanandaj/)
+
 ## Open-Source Grasshopper Plugins & Datasets
 - [BPSimulation Weather File Tools (Food4Rhino)](https://www.food4rhino.com/en/app/bpsimulation-weather-file-tools): Grasshopper plugin for Iranian province-city lookup and worldwide EPW/ITMY weather file downloads.
 - [ChameleonPCM (Food4Rhino)](https://www.food4rhino.com/en/app/chameleonpcm): Grasshopper plugin generating EnergyPlus-ready Phase Change Material definitions for Honeybee workflows.
