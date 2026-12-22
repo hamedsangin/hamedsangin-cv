@@ -42,11 +42,22 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": "Open Building Science Web Tools — Hamed Sangin",
-    "url": "https://hamedsangin.cv/tools/",
-    "author": { "@type": "Person", "name": "Hamed Sangin", "url": "https://hamedsangin.cv/" },
-    "description": "Free, zero-install browser tools for EnergyPlus EPW weather file analysis, Urban Heat Island photovoltaic efficiency modeling, and climate-responsive PCM envelope design."
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Open Building Science Web Tools — Hamed Sangin",
+        "url": "https://hamedsangin.cv/tools/",
+        "author": { "@type": "Person", "name": "Hamed Sangin", "url": "https://hamedsangin.cv/" },
+        "description": "Free, zero-install browser tools for EnergyPlus EPW weather file analysis, Iran 74-city ITMY climate normals, Daylight Factor & Light Shelf sizing, Urban Heat Island PV efficiency, and PCM envelope design."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hamed Sangin", "item": "https://hamedsangin.cv/" },
+          { "@type": "ListItem", "position": 2, "name": "Building Science Web Tools", "item": "https://hamedsangin.cv/tools/" }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -66,8 +77,10 @@
         <a class="nav-link" href="../">Portfolio</a>
         <a class="nav-link is-active" href="./">All Tools</a>
         <a class="nav-link" href="epw-analyzer/">EPW Analyzer</a>
+        <a class="nav-link" href="iran-epw/">Iran EPW</a>
+        <a class="nav-link" href="daylight-wwr/">Daylight &amp; WWR</a>
         <a class="nav-link" href="uhi-pv-estimator/">UHI → PV</a>
-        <a class="nav-link" href="pcm-selector/">PCM Advisor</a>
+        <a class="nav-link" href="pcm-selector/">PCM</a>
       </nav>
 
       <div class="header-actions">
@@ -85,6 +98,8 @@
       <a class="tool-subnav-link" href="../">Portfolio</a>
       <a class="tool-subnav-link is-active" href="./">All Tools</a>
       <a class="tool-subnav-link" href="epw-analyzer/">EPW Analyzer</a>
+      <a class="tool-subnav-link" href="iran-epw/">Iran EPW (74)</a>
+      <a class="tool-subnav-link" href="daylight-wwr/">Daylight &amp; WWR</a>
       <a class="tool-subnav-link" href="uhi-pv-estimator/">UHI → PV</a>
       <a class="tool-subnav-link" href="pcm-selector/">PCM Advisor</a>
     </div>
@@ -103,12 +118,12 @@
             <p class="eyebrow">Open Science · Browser-Based Building Physics</p>
             <h1 class="tool-title">Building Science Web Tools</h1>
             <p class="tool-subtitle">
-              Free, zero-install interactive calculators translating my research in building performance simulation, urban microclimate, BIPV, and Phase Change Materials into fast browser workflows. All computations run 100% locally in your browser — nothing is uploaded.
+              Free, zero-install interactive calculators translating my research in building performance simulation, daylighting, urban microclimate, BIPV, and Phase Change Materials into fast browser workflows. All computations run 100% locally in your browser — nothing is uploaded.
             </p>
           </div>
           <div class="tool-meta-badges">
             <span class="tool-badge tool-badge--accent">100% Client-Side</span>
-            <span class="tool-badge">Zero Login</span>
+            <span class="tool-badge">5 Live Tools</span>
             <span class="tool-badge">Open Science</span>
           </div>
         </div>
@@ -117,7 +132,7 @@
 
     <section class="tool-workspace">
       <div class="container">
-        <h2 class="subsection-title">Interactive Browser Tools</h2>
+        <h2 class="subsection-title">Interactive Browser Tools &amp; Climate Directories</h2>
         <div class="hub-grid">
           <a class="hub-card" href="epw-analyzer/" id="hub-epw-link">
             <span class="hub-card-num">TOOL 01 · CLIMATE &amp; BPS</span>
@@ -161,6 +176,34 @@
             </div>
             <span class="hub-card-cta">Open PCM Advisor →</span>
           </a>
+
+          <a class="hub-card" href="daylight-wwr/" id="hub-daylight-link">
+            <span class="hub-card-num">TOOL 04 · DAYLIGHTING &amp; SHADING</span>
+            <h3 class="hub-card-title">Daylight Factor, WWR &amp; Light Shelf Calculator</h3>
+            <p class="hub-card-desc">
+              Estimate Average Daylight Factor (BRE/Lynes equation), effective daylight penetration depth, overhang shading cut-off, and glare risk with a live 2D architectural section diagram — based on my <em>Journal of Daylighting</em> (2024–2026) studies.
+            </p>
+            <div class="project-tags">
+              <span class="tag">BRE Daylight Factor</span>
+              <span class="tag">WWR</span>
+              <span class="tag">Light Shelf</span>
+            </div>
+            <span class="hub-card-cta">Open Daylight Calculator →</span>
+          </a>
+
+          <a class="hub-card" href="iran-epw/" id="hub-iran-link">
+            <span class="hub-card-num">RESOURCE 05 · 74-CITY DATASET</span>
+            <h3 class="hub-card-title">Iran 74-City EPW Climate Directory (ITMY)</h3>
+            <p class="hub-card-desc">
+              Searchable English &amp; Persian reference of all 74 Iranian ITMY/BHRC EnergyPlus stations with WMO IDs, elevation, mean/min/max temperatures, annual GHI solar irradiation, HDD18, CDD22, CSV export, and global EPW download.
+            </p>
+            <div class="project-tags">
+              <span class="tag">74 Cities</span>
+              <span class="tag">ITMY / BHRC</span>
+              <span class="tag">EN + فارسی</span>
+            </div>
+            <span class="hub-card-cta">Explore 74-City Directory →</span>
+          </a>
         </div>
 
         <h2 class="subsection-title" style="margin-top: 3rem;">Desktop Plugins &amp; Open Climate Datasets</h2>
@@ -200,9 +243,10 @@
             </div>
             <h3 class="project-title">ITMY — Iran EnergyPlus Weather (EPW) Dataset</h3>
             <p class="project-desc">
-              Curated open-source repository of 74 Iranian city EPW weather files (sourced from BHRC). Download any city's `.epw` file and drop it straight into the EPW Analyzer above.
+              Curated open-source repository of 74 Iranian city EPW weather files (sourced from BHRC). Explore all 74 stations in the online directory or drop any `.epw` file straight into the EPW Analyzer.
             </p>
             <div class="project-links">
+              <a class="text-link" href="iran-epw/">74-City Climate Table →</a>
               <a class="text-link" href="https://github.com/hamedsangin/ITMY" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
             </div>
           </article>

@@ -42,14 +42,47 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Climate-Responsive PCM Envelope Advisor",
-    "applicationCategory": "EngineeringApplication",
-    "operatingSystem": "Any (Web Browser)",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "url": "https://hamedsangin.cv/tools/pcm-selector/",
-    "author": { "@type": "Person", "name": "Hamed Sangin", "url": "https://hamedsangin.cv/" },
-    "description": "Interactive building physics tool recommending optimal Phase Change Material (PCM) melting-point ranges, night-time solidification recharge scores, and 24-hour indoor temperature damping profiles."
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Climate-Responsive PCM Envelope Advisor",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://hamedsangin.cv/tools/pcm-selector/",
+        "author": { "@type": "Person", "name": "Hamed Sangin", "url": "https://hamedsangin.cv/" },
+        "description": "Interactive building physics tool recommending optimal Phase Change Material (PCM) melting-point ranges, night-time solidification recharge scores, and 24-hour indoor temperature damping profiles."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hamed Sangin", "item": "https://hamedsangin.cv/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hamedsangin.cv/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "PCM Envelope Advisor", "item": "https://hamedsangin.cv/tools/pcm-selector/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I choose the right Phase Change Material (PCM) melting temperature for a building?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select a PCM peak melting temperature slightly above the desired indoor comfort setpoint (typically 23 to 27 °C for interior wall linings) while ensuring outdoor night-time minimum temperatures drop at least 3 to 5 °C below the melting point so the PCM fully solidifies overnight."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is night-flush ventilation critical for PCM performance in buildings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without sufficient overnight cooling, a Phase Change Material remains permanently melted during summer heatwaves and loses its latent heat storage capacity. Pairing PCM with active or passive night-flush ventilation discharges stored heat and restores full daily peak-shaving effectiveness."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -69,8 +102,10 @@
         <a class="nav-link" href="../../">Portfolio</a>
         <a class="nav-link" href="../">All Tools</a>
         <a class="nav-link" href="../epw-analyzer/">EPW Analyzer</a>
+        <a class="nav-link" href="../iran-epw/">Iran EPW</a>
+        <a class="nav-link" href="../daylight-wwr/">Daylight &amp; WWR</a>
         <a class="nav-link" href="../uhi-pv-estimator/">UHI → PV</a>
-        <a class="nav-link is-active" href="./">PCM Advisor</a>
+        <a class="nav-link is-active" href="./">PCM</a>
       </nav>
 
       <div class="header-actions">
@@ -88,6 +123,8 @@
       <a class="tool-subnav-link" href="../../">Portfolio</a>
       <a class="tool-subnav-link" href="../">All Tools</a>
       <a class="tool-subnav-link" href="../epw-analyzer/">EPW Analyzer</a>
+      <a class="tool-subnav-link" href="../iran-epw/">Iran EPW (74)</a>
+      <a class="tool-subnav-link" href="../daylight-wwr/">Daylight &amp; WWR</a>
       <a class="tool-subnav-link" href="../uhi-pv-estimator/">UHI → PV</a>
       <a class="tool-subnav-link is-active" href="./">PCM Advisor</a>
     </div>
@@ -229,6 +266,45 @@
             <a class="btn btn-secondary" href="../epw-analyzer/">Analyze Your EPW File →</a>
           </div>
         </div>
+
+        <section class="seo-guide" aria-labelledby="pcm-guide-heading">
+          <h2 class="seo-guide-title" id="pcm-guide-heading">How to Select Phase Change Materials (PCM) for Building Envelopes</h2>
+          <p class="seo-guide-lead">
+            Phase Change Materials store and release large amounts of latent heat across a narrow melting temperature band (typically 2–4 °C wide), acting as lightweight thermal mass that shaves afternoon indoor temperature peaks and shifts HVAC cooling demand past peak electricity tariffs.
+          </p>
+
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>Matching Melting Point to Climate</h3>
+              <p>
+                A PCM only works if it completes a full daily melt–freeze cycle. Set peak melting temperature (T<sub>m</sub>) near the upper indoor comfort bound (23–27 °C) while verifying that outdoor night minimums fall sufficiently below T<sub>m</sub>.
+              </p>
+            </article>
+            <article class="guide-card">
+              <h3>Placement in Wall Assembly</h3>
+              <p>
+                Placing PCM directly behind interior gypsum board maximizes indoor convective coupling and peak shaving. Mid-wall or exterior placements increase thermal phase lag but require higher melting temperatures and stronger solar exposure.
+              </p>
+            </article>
+            <article class="guide-card">
+              <h3>From Pre-Sizing to EnergyPlus CondFD</h3>
+              <p>
+                After identifying a candidate melting window here, model the exact enthalpy–temperature curve in EnergyPlus using the <code>ConductionFiniteDifference</code> algorithm and my free <a class="text-link" href="https://www.food4rhino.com/en/app/chameleonpcm" target="_blank" rel="noopener noreferrer">ChameleonPCM Grasshopper plugin ↗</a>.
+              </p>
+            </article>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>How do I choose the right Phase Change Material (PCM) melting temperature for a building?</summary>
+              <p>Choose a PCM peak melting temperature slightly above your indoor cooling setpoint (commonly 23–27 °C for interior linings) while confirming that night-time outdoor temperatures drop at least 3–5 °C below T<sub>m</sub> so the material fully solidifies overnight.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why is night-flush ventilation critical for PCM performance in buildings?</summary>
+              <p>If night-time cooling is insufficient, the PCM remains permanently liquefied during warm summer spells and behaves like ordinary low-mass insulation. Active or passive night-purge ventilation (2–6 ACH when outdoor air is cooler than indoor air) restores daily latent heat capacity.</p>
+            </details>
+          </div>
+        </section>
       </div>
     </section>
   </main>

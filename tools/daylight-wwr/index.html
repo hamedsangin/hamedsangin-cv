@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Daylight Factor, WWR &amp; Light Shelf Calculator Online — Hamed Sangin</title>
+  <meta name="description" content="Free online Daylight Factor (DF), Window-to-Wall Ratio (WWR), and Light Shelf penetration calculator for architects and building physicists. Uses the BRE/Lynes daylight formula with live 2D architectural section diagrams and UDI/glare screening.">
+  <meta name="keywords" content="daylight factor calculator online, window to wall ratio calculator, WWR calculator architecture, light shelf depth calculator, BRE daylight factor formula, UDI useful daylight illuminance, EN 17037 daylighting, Hamed Sangin">
+  <meta name="author" content="Hamed Sangin">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hamedsangin.cv/tools/daylight-wwr/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="hamedsangin.cv">
+  <meta property="og:url" content="https://hamedsangin.cv/tools/daylight-wwr/">
+  <meta property="og:title" content="Daylight Factor, WWR &amp; Light Shelf Calculator — Free Browser Tool">
+  <meta property="og:description" content="Calculate Average Daylight Factor (DF), effective daylight depth, overhang shading cut-off, and glare risk with an interactive 2D architectural section diagram.">
+  <meta property="og:image" content="https://hamedsangin.cv/assets/daylight-study.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@HamedSangin">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("hs-theme");
+        var d = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", t || (d ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../tools.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Daylight Factor, WWR & Light Shelf Calculator",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://hamedsangin.cv/tools/daylight-wwr/",
+        "author": { "@type": "Person", "name": "Hamed Sangin", "url": "https://hamedsangin.cv/" },
+        "description": "Free interactive building daylighting calculator computing Average Daylight Factor (BRE/Lynes equation), Window-to-Wall Ratio (WWR), light-shelf daylight penetration depth, and visual comfort screening."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Hamed Sangin", "item": "https://hamedsangin.cv/" },
+          { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://hamedsangin.cv/tools/" },
+          { "@type": "ListItem", "position": 3, "name": "Daylight & WWR Calculator", "item": "https://hamedsangin.cv/tools/daylight-wwr/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a good Average Daylight Factor (DF) for offices and classrooms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under CIBSE and EN 17037 guidelines, an Average Daylight Factor between 2.0% and 5.0% provides a well-daylit interior without excessive solar heat gain or visual glare. Values below 2.0% appear gloomy and require frequent electric lighting, while values above 5.0% often trigger thermal overheating and discomfort glare."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the optimal Window-to-Wall Ratio (WWR) in semi-arid and sunny climates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multi-objective optimization studies in semi-arid and desert climates consistently find optimal WWR values between 25% and 40% on south façades (paired with exterior shading or light shelves), balancing daylight autonomy against summer cooling loads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does a light shelf improve indoor daylight distribution?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A horizontal light shelf splits the façade aperture into a shaded lower view window and an upper clerestory reflector. It blocks harsh direct sunlight near the perimeter while bouncing diffuse light across the ceiling deeper into the room, extending useful daylight penetration by 20% to 35%."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="top" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../" class="brand" aria-label="Hamed Sangin home">
+        <span class="brand-mark ltr-isolate" aria-hidden="true"><span class="brand-mark-inner">HS</span></span>
+        <span class="brand-text">
+          <span class="brand-name">Hamed Sangin</span>
+          <span class="brand-domain ltr-isolate">hamedsangin.cv</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Tools navigation">
+        <a class="nav-link" href="../../">Portfolio</a>
+        <a class="nav-link" href="../">All Tools</a>
+        <a class="nav-link" href="../epw-analyzer/">EPW Analyzer</a>
+        <a class="nav-link" href="../iran-epw/">Iran EPW</a>
+        <a class="nav-link is-active" href="./">Daylight &amp; WWR</a>
+        <a class="nav-link" href="../uhi-pv-estimator/">UHI → PV</a>
+        <a class="nav-link" href="../pcm-selector/">PCM</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="cv-pill ltr-isolate" href="../../assets/Hamed_Sangin_CV.pdf?v=2" target="_blank" rel="noopener noreferrer">CV.pdf</a>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Switch theme">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tool-subnav" aria-label="Mobile tools navigation">
+    <div class="container tool-subnav-inner">
+      <a class="tool-subnav-link" href="../../">Portfolio</a>
+      <a class="tool-subnav-link" href="../">All Tools</a>
+      <a class="tool-subnav-link" href="../epw-analyzer/">EPW Analyzer</a>
+      <a class="tool-subnav-link" href="../iran-epw/">Iran EPW</a>
+      <a class="tool-subnav-link is-active" href="./">Daylight &amp; WWR</a>
+      <a class="tool-subnav-link" href="../uhi-pv-estimator/">UHI → PV</a>
+      <a class="tool-subnav-link" href="../pcm-selector/">PCM Advisor</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../../">hamedsangin.cv</a><span>/</span>
+          <a href="../">tools</a><span>/</span>
+          <span>daylight-wwr</span>
+        </nav>
+        <div class="tool-hero-grid">
+          <div>
+            <p class="eyebrow">Tool 04 · Architectural Daylighting &amp; Façade Shading</p>
+            <h1 class="tool-title">Daylight Factor, WWR &amp; Light Shelf Calculator</h1>
+            <p class="tool-subtitle">
+              Rapidly evaluate Average Daylight Factor (BRE/Lynes equation), Window-to-Wall Ratio (WWR), light-shelf daylight penetration depth, and glare risk for offices and classrooms — rooted in my <em>Journal of Daylighting</em> (2024–2026) and <em>Building and Environment</em> studies.
+            </p>
+          </div>
+          <div class="tool-meta-badges">
+            <span class="tool-badge tool-badge--accent">BRE / Lynes DF</span>
+            <span class="tool-badge">Light Shelf Section</span>
+            <span class="tool-badge">EN 17037 / UDI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-workspace">
+      <div class="container">
+        <div class="tool-grid">
+          <!-- Left Controls -->
+          <div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">1. Research Case Presets</h2>
+                <span class="panel-hint">Published Studies</span>
+              </div>
+              <div class="preset-row" id="dl-presets">
+                <button type="button" class="preset-btn is-active" data-preset="lightshelf">Semi-Arid Light Shelf (JD '26)</button>
+                <button type="button" class="preset-btn" data-preset="qom">Qom Office (JD '25)</button>
+                <button type="button" class="preset-btn" data-preset="school">School Classroom (B&amp;E '24)</button>
+                <button type="button" class="preset-btn" data-preset="bolzano">Alpine Office (Bolzano)</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">2. Room &amp; Glazing Parameters</h2>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-width">Room Width (Façade Wall)</label>
+                  <span class="control-value" id="dl-width-val">6.0 m</span>
+                </div>
+                <input type="range" id="dl-width" class="control-range" min="3.0" max="12.0" step="0.5" value="6.0">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-depth">Room Depth (From Window)</label>
+                  <span class="control-value" id="dl-depth-val">7.0 m</span>
+                </div>
+                <input type="range" id="dl-depth" class="control-range" min="3.5" max="12.0" step="0.5" value="7.0">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-height">Ceiling Height</label>
+                  <span class="control-value" id="dl-height-val">3.2 m</span>
+                </div>
+                <input type="range" id="dl-height" class="control-range" min="2.6" max="4.5" step="0.1" value="3.2">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-wwr">Window-to-Wall Ratio (WWR)</label>
+                  <span class="control-value" id="dl-wwr-val">35%</span>
+                </div>
+                <input type="range" id="dl-wwr" class="control-range" min="10" max="85" step="1" value="35">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-tv">Glazing Visible Transmittance (T<sub>v</sub>)</label>
+                  <span class="control-value" id="dl-tv-val">0.65</span>
+                </div>
+                <input type="range" id="dl-tv" class="control-range" min="0.30" max="0.85" step="0.01" value="0.65">
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">3. Shading, Light Shelf &amp; Context</h2>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-ext">Exterior Overhang / Outer Shelf</label>
+                  <span class="control-value" id="dl-ext-val">0.6 m</span>
+                </div>
+                <input type="range" id="dl-ext" class="control-range" min="0" max="1.6" step="0.1" value="0.6">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-int">Interior Light Shelf Depth</label>
+                  <span class="control-value" id="dl-int-val">0.7 m</span>
+                </div>
+                <input type="range" id="dl-int" class="control-range" min="0" max="1.5" step="0.1" value="0.7">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-refl">Mean Interior Reflectance (R)</label>
+                  <span class="control-value" id="dl-refl-val">0.58</span>
+                </div>
+                <input type="range" id="dl-refl" class="control-range" min="0.35" max="0.75" step="0.01" value="0.58">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dl-obst">Urban Obstruction Angle (α)</label>
+                  <span class="control-value" id="dl-obst-val">15°</span>
+                </div>
+                <input type="range" id="dl-obst" class="control-range" min="0" max="55" step="1" value="15">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="dl-orient">Façade Orientation</label>
+                <select id="dl-orient" class="control-select">
+                  <option value="south" selected>South (High Summer Sun — Ideal for Light Shelves)</option>
+                  <option value="ew">East / West (Low-Angle Glare Exposure)</option>
+                  <option value="north">North (Diffuse Sky Light — Low Direct Glare)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Results -->
+          <div>
+            <div class="kpi-grid" id="dl-kpis"></div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Architectural Daylight Section &amp; Penetration Profile</h2>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--warm);"></span>Solar Bounce / Cut-Off</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:var(--accent);"></span>Effective Daylight Zone</span>
+                </div>
+              </div>
+              <div class="chart-box" id="dl-section-svg"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Daylighting &amp; Envelope Assessment</h2>
+                <span class="panel-hint" id="dl-aperture-meta">Glazing Area</span>
+              </div>
+              <p id="dl-insight" style="font-size:0.9rem; line-height:1.68; color:var(--ink-secondary); margin:0;"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="research-callout">
+          <div>
+            <h3 class="research-callout-title">Related Peer-Reviewed Daylighting Papers (2024–2026)</h3>
+            <p class="research-callout-text">
+              Explore full Radiance / Honeybee annual daylighting &amp; multi-objective optimization methodologies in my <em>Journal of Daylighting</em> (2024, 2025, 2026) and <em>Building and Environment</em> (Q1, 2024) publications.
+            </p>
+          </div>
+          <div class="research-callout-actions">
+            <a class="btn btn-primary" href="https://dx.doi.org/10.15627/jd.2026.5" target="_blank" rel="noopener noreferrer">Light Shelf Study (2026) ↗</a>
+            <button type="button" class="btn btn-secondary" id="cite-dl-btn">Copy Citation</button>
+            <a class="btn btn-secondary" href="../epw-analyzer/">Analyze Climate EPW →</a>
+          </div>
+        </div>
+
+        <section class="seo-guide" aria-labelledby="dl-guide-heading">
+          <h2 class="seo-guide-title" id="dl-guide-heading">Methodology: BRE Average Daylight Factor, WWR &amp; Light Shelves</h2>
+          <p class="seo-guide-lead">
+            Early-stage architectural daylighting decisions lock in both visual comfort and annual cooling/lighting energy demand. This tool uses the classic Building Research Establishment (BRE / Lynes) analytical daylight factor equation paired with geometric shading and light-shelf bounce rules before you run full climate-based Radiance simulations.
+          </p>
+
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h3>BRE / Lynes Daylight Factor Equation</h3>
+              <p>
+                Average Daylight Factor is computed as <code>DF = (T<sub>v</sub> · A<sub>g</sub> · θ · M) / [A<sub>tot</sub> · (1 − R²)]</code>, incorporating glazing visible transmittance (T<sub>v</sub>), net glass area (15% frame deduction), visible sky angle (θ), maintenance factor (M = 0.85), total room surface area, and area-weighted interior reflectance (R).
+              </p>
+            </article>
+            <article class="guide-card">
+              <h3>Window-to-Wall Ratio (WWR) Trade-Off</h3>
+              <p>
+                Increasing WWR raises interior daylight levels linearly, but cooling loads and perimeter glare escalate rapidly above 40–45% WWR in sunny or semi-arid climates. Balancing WWR between 28% and 40% with high-reflectance ceilings typically maximizes Useful Daylight Illuminance (UDI<sub>300–3000</sub>).
+              </p>
+            </article>
+            <article class="guide-card">
+              <h3>Interior vs. Exterior Light Shelves</h3>
+              <p>
+                An exterior shelf intercepts high-altitude summer sun before it hits the glass (cutting solar heat gain), while an interior light shelf redirects beam daylight onto a bright ceiling plane — softening perimeter glare and pushing useful illumination deeper into deep-plan offices and classrooms.
+              </p>
+            </article>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What is a good Average Daylight Factor (DF) for offices and classrooms?</summary>
+              <p>Under CIBSE LG10 and EN 17037 benchmarks, an Average Daylight Factor between <strong>2.0% and 5.0%</strong> delivers a bright, daylit interior while limiting solar heat gain. Below 2.0%, occupants rely heavily on electric lighting; above 5.0%, perimeter zones often suffer from overheating and glare unless dynamic shading is installed.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How deep does useful daylight penetrate into a sidelit room?</summary>
+              <p>Without a light shelf, usable sidelit daylight typically reaches about <strong>1.5× to 2.0× the window head height</strong>. Adding a specular or high-reflectance interior light shelf (0.6–1.0 m deep) on a south façade can extend effective daylight depth by roughly 20–35% while lowering the luminance contrast near the façade.</p>
+            </details>
+            <details class="faq-item">
+              <summary>When should I move from this calculator to Honeybee / Radiance?</summary>
+              <p>Use this tool during schematic design to narrow down viable room depth, WWR, glazing T<sub>v</sub>, and shelf depth in seconds. Once you have 2–3 candidate geometries, run hourly Climate-Based Daylight Modeling (sDA, ASE, UDI, DGP) in Ladybug Tools / Radiance using your site’s local <code>.epw</code> weather file.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 <a href="../../" class="text-link">Hamed Sangin</a> · <span class="footer-meta">hamedsangin.cv/tools/daylight-wwr</span></div>
+      <div class="footer-meta">BRE/Lynes Daylight Factor &amp; Light Shelf Screening Tool</div>
+      <a href="../" class="text-link">All Building Science Tools →</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PRESETS = {
+        lightshelf: { w: 6.0, d: 7.0, h: 3.2, wwr: 35, tv: 0.65, ext: 0.6, intr: 0.7, refl: 0.58, obst: 15, orient: "south" },
+        qom: { w: 5.5, d: 7.5, h: 3.0, wwr: 40, tv: 0.55, ext: 0.9, intr: 0.4, refl: 0.55, obst: 18, orient: "south" },
+        school: { w: 7.5, d: 6.5, h: 3.4, wwr: 38, tv: 0.68, ext: 0.8, intr: 0.5, refl: 0.62, obst: 12, orient: "south" },
+        bolzano: { w: 6.0, d: 6.0, h: 3.1, wwr: 46, tv: 0.72, ext: 0.4, intr: 0.3, refl: 0.60, obst: 26, orient: "ew" }
+      };
+
+      const els = {
+        w: document.getElementById("dl-width"),
+        d: document.getElementById("dl-depth"),
+        h: document.getElementById("dl-height"),
+        wwr: document.getElementById("dl-wwr"),
+        tv: document.getElementById("dl-tv"),
+        ext: document.getElementById("dl-ext"),
+        intr: document.getElementById("dl-int"),
+        refl: document.getElementById("dl-refl"),
+        obst: document.getElementById("dl-obst"),
+        orient: document.getElementById("dl-orient")
+      };
+
+      function update() {
+        const w = parseFloat(els.w.value);
+        const d = parseFloat(els.d.value);
+        const h = parseFloat(els.h.value);
+        const wwr = parseFloat(els.wwr.value);
+        const tv = parseFloat(els.tv.value);
+        const ext = parseFloat(els.ext.value);
+        const intr = parseFloat(els.intr.value);
+        const refl = parseFloat(els.refl.value);
+        const obst = parseFloat(els.obst.value);
+        const orient = els.orient.value;
+
+        document.getElementById("dl-width-val").textContent = `${w.toFixed(1)} m`;
+        document.getElementById("dl-depth-val").textContent = `${d.toFixed(1)} m`;
+        document.getElementById("dl-height-val").textContent = `${h.toFixed(1)} m`;
+        document.getElementById("dl-wwr-val").textContent = `${Math.round(wwr)}%`;
+        document.getElementById("dl-tv-val").textContent = tv.toFixed(2);
+        document.getElementById("dl-ext-val").textContent = `${ext.toFixed(1)} m`;
+        document.getElementById("dl-int-val").textContent = `${intr.toFixed(1)} m`;
+        document.getElementById("dl-refl-val").textContent = refl.toFixed(2);
+        document.getElementById("dl-obst-val").textContent = `${Math.round(obst)}°`;
+
+        // Geometry
+        const wallArea = w * h;
+        const grossWin = wallArea * (wwr / 100);
+        const netGlazing = grossWin * 0.85; // 15% frame factor
+        const totalSurf = 2 * (w * d + w * h + d * h);
+        const sillH = 0.85;
+        const headH = Math.min(h - 0.15, sillH + Math.max(0.8, (h - sillH - 0.15) * Math.min(1, wwr / 68)));
+
+        // BRE / Lynes DF_avg
+        const overhangAngle = (Math.atan(ext / Math.max(0.8, headH - sillH)) * 180) / Math.PI;
+        const theta = Math.max(12, 90 - obst - overhangAngle * 0.42 - intr * 4.0);
+        const M = 0.85; // maintenance factor
+        const dfAvg = (tv * netGlazing * theta * M) / (totalSurf * (1 - refl * refl));
+
+        // Effective daylight penetration depth (boosted by interior light shelf + ceiling reflectance)
+        const shelfBoost = 1 + Math.min(0.35, intr * 0.28 * (refl / 0.58) * (orient === "north" ? 0.55 : 1.0));
+        const effDepth = Math.min(d, headH * 1.55 * shelfBoost * (0.78 + 0.22 * (tv / 0.65)));
+        const depthCovPct = Math.min(100, Math.round((effDepth / d) * 100));
+
+        // Glare & UDI heuristic (calibrated to semi-arid / temperate simulations)
+        const orientGlare = orient === "ew" ? 1.28 : orient === "south" ? 1.0 : 0.45;
+        const shadeMitigation = 1 - Math.min(0.45, ext * 0.28 + intr * 0.18);
+        const glareIndex = (wwr / 35) * (tv / 0.65) * orientGlare * shadeMitigation;
+        const glareLabel = glareIndex < 0.85 ? "Low" : glareIndex < 1.25 ? "Moderate" : "Elevated";
+        const glareClass = glareIndex < 0.85 ? "kpi-value--accent" : glareIndex < 1.25 ? "" : "kpi-value--warm";
+
+        const dfScore = dfAvg < 2.0 ? dfAvg / 2.0 : dfAvg <= 5.0 ? 1.0 : Math.max(0.48, 1.0 - (dfAvg - 5.0) * 0.11);
+        const udiEst = Math.round(Math.max(24, Math.min(92, (52 + depthCovPct * 0.36) * dfScore * (1 - Math.max(0, glareIndex - 1.05) * 0.22))));
+
+        const dfClass = dfAvg >= 2.0 && dfAvg <= 5.0 ? "kpi-value--accent" : "kpi-value--warm";
+        const dfSub = dfAvg < 2.0 ? "Below 2.0% target (underlit)" : dfAvg <= 5.0 ? "Within 2–5% CIBSE/EN target" : "Above 5.0% (overheating risk)";
+
+        document.getElementById("dl-kpis").innerHTML = `
+          <div class="kpi-card">
+            <span class="kpi-label">Avg Daylight Factor</span>
+            <span class="kpi-value ${dfClass}">${dfAvg.toFixed(2)}%</span>
+            <span class="kpi-sub">${dfSub}</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Daylight Depth</span>
+            <span class="kpi-value">${effDepth.toFixed(1)} m</span>
+            <span class="kpi-sub">${depthCovPct}% of ${d.toFixed(1)} m room depth</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Est. UDI (300–3000 lx)</span>
+            <span class="kpi-value kpi-value--accent">${udiEst}%</span>
+            <span class="kpi-sub">Useful occupied hours</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Perimeter Glare Risk</span>
+            <span class="kpi-value ${glareClass}">${glareLabel}</span>
+            <span class="kpi-sub">Sky angle θ ≈ ${Math.round(theta)}°</span>
+          </div>
+        `;
+
+        const metaEl = document.getElementById("dl-aperture-meta");
+        if (metaEl) metaEl.textContent = `Net Glass ${netGlazing.toFixed(1)} m² · Floor ${(w * d).toFixed(0)} m²`;
+
+        // Architectural 2D Section SVG
+        const W = 680;
+        const H = 265;
+        const wallX = 148;
+        const floorY = 216;
+        const maxDrawW = 465;
+        const maxDrawH = 152;
+        const scale = Math.min(maxDrawW / Math.max(d, 5), maxDrawH / Math.max(h, 3.2));
+        const roomW = d * scale;
+        const roomH = h * scale;
+        const ceilY = floorY - roomH;
+        const winBotY = floorY - sillH * scale;
+        const winTopY = floorY - headH * scale;
+        const shelfY = winTopY + (winBotY - winTopY) * 0.32;
+        const extPx = ext * scale;
+        const intPx = intr * scale;
+        const effPx = Math.min(roomW, effDepth * scale);
+
+        // Daylight intensity fill gradient across floor
+        const sunBounce = intr > 0.05
+          ? `<path d="M ${wallX - 60} ${winTopY - 34} L ${wallX + intPx * 0.6} ${shelfY} L ${wallX + Math.min(roomW * 0.86, effPx * 0.85)} ${ceilY + 4} L ${wallX + Math.min(roomW * 0.94, effPx)} ${floorY - 4}" fill="none" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 4" opacity="0.88"/>`
+          : `<line x1="${wallX - 58}" y1="${winTopY - 32}" x2="${wallX + Math.min(roomW * 0.65, (headH * 0.95) * scale)}" y2="${floorY - 4}" stroke="var(--warm)" stroke-width="2" stroke-dasharray="5 4" opacity="0.82"/>`;
+
+        const extShelfSvg = ext > 0.05
+          ? `<line x1="${wallX - extPx}" y1="${shelfY}" x2="${wallX}" y2="${shelfY}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`
+          : "";
+        const intShelfSvg = intr > 0.05
+          ? `<line x1="${wallX}" y1="${shelfY}" x2="${wallX + intPx}" y2="${shelfY}" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>`
+          : "";
+
+        document.getElementById("dl-section-svg").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="2D Architectural Daylight Section">
+          <defs>
+            <linearGradient id="dlZoneGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.03"/>
+            </linearGradient>
+          </defs>
+          <!-- Effective daylight zone -->
+          <rect x="${wallX}" y="${ceilY}" width="${effPx.toFixed(1)}" height="${roomH.toFixed(1)}" fill="url(#dlZoneGrad)"/>
+          <!-- Room envelope -->
+          <rect x="${wallX}" y="${ceilY}" width="${roomW.toFixed(1)}" height="${roomH.toFixed(1)}" fill="none" stroke="var(--ink-secondary)" stroke-width="2.2"/>
+          <!-- Glazing aperture on left wall -->
+          <line x1="${wallX}" y1="${winTopY.toFixed(1)}" x2="${wallX}" y2="${winBotY.toFixed(1)}" stroke="var(--accent)" stroke-width="5"/>
+          ${extShelfSvg}
+          ${intShelfSvg}
+          ${sunBounce}
+          <!-- Effective depth marker -->
+          <line x1="${(wallX + effPx).toFixed(1)}" y1="${ceilY}" x2="${(wallX + effPx).toFixed(1)}" y2="${floorY}" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <text x="${(wallX + effPx / 2).toFixed(1)}" y="${floorY + 20}" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="600" font-family="var(--font-mono)">Daylit Depth: ${effDepth.toFixed(1)} m (${depthCovPct}%)</text>
+          <text x="${(wallX + roomW / 2).toFixed(1)}" y="${floorY + 37}" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="var(--font-mono)">Total Room Depth: ${d.toFixed(1)} m · Height: ${h.toFixed(1)} m · WWR ${Math.round(wwr)}%</text>
+          <text x="${wallX - 14}" y="${((winTopY + winBotY) / 2 + 4).toFixed(1)}" text-anchor="end" fill="var(--ink-secondary)" font-size="10.5" font-family="var(--font-mono)">Glazing</text>
+          <text x="${wallX - 14}" y="${ceilY + 12}" text-anchor="end" fill="var(--warm)" font-size="10" font-family="var(--font-mono)">Sun / Sky</text>
+        </svg>`;
+
+        // Engineering recommendation
+        let advice = "";
+        if (dfAvg < 2.0) {
+          advice = `Average DF (${dfAvg.toFixed(2)}%) falls below the 2.0% daylighting benchmark. Increase WWR slightly toward 35–42%, choose higher-transmittance glazing (Tv ≥ 0.65), raise interior ceiling reflectance, or reduce room depth below ${(headH * 2.2).toFixed(1)} m.`;
+        } else if (dfAvg > 5.0 || glareLabel === "Elevated") {
+          advice = `High perimeter daylight exposure (DF ${dfAvg.toFixed(2)}%, ${glareLabel.toLowerCase()} glare risk). Adding a 0.6–0.9 m exterior overhang paired with an interior light shelf can cut direct solar gain while preserving deep-zone illumination.`;
+        } else {
+          advice = `Balanced schematic daylight envelope: DF (${dfAvg.toFixed(2)}%) sits comfortably inside the 2–5% CIBSE/EN 17037 target with ${depthCovPct}% room-depth coverage and ${glareLabel.toLowerCase()} glare risk. Ready for hourly Radiance/Honeybee annual validation.`;
+        }
+        document.getElementById("dl-insight").textContent = advice;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const themeBtn = document.getElementById("theme-toggle");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", () => {
+            const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try { localStorage.setItem("hs-theme", next); } catch (_) {}
+          });
+        }
+
+        Object.values(els).forEach((el) => el.addEventListener("input", update));
+
+        const pBtns = document.querySelectorAll("#dl-presets .preset-btn");
+        pBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            pBtns.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            els.w.value = p.w;
+            els.d.value = p.d;
+            els.h.value = p.h;
+            els.wwr.value = p.wwr;
+            els.tv.value = p.tv;
+            els.ext.value = p.ext;
+            els.intr.value = p.intr;
+            els.refl.value = p.refl;
+            els.obst.value = p.obst;
+            els.orient.value = p.orient;
+            update();
+          });
+        });
+
+        const citeBtn = document.getElementById("cite-dl-btn");
+        if (citeBtn) {
+          citeBtn.addEventListener("click", async () => {
+            const cit = 'Sangin, H. et al. (2026). "Sequential Multi-Objective Optimization and Post-optimization Sensitivity Analysis of Light Shelf Variables in Semi-Arid Climates." Journal of Daylighting, 13. https://dx.doi.org/10.15627/jd.2026.5';
+            try {
+              await navigator.clipboard.writeText(cit);
+              citeBtn.textContent = "Copied ✓";
+              setTimeout(() => { citeBtn.textContent = "Copy Citation"; }, 1800);
+            } catch (_) {}
+          });
+        }
+
+        update();
+      });
+    })();
+  </script>
+</body>
+</html>

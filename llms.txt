@@ -1,0 +1,27 @@
+# Hamed Sangin (حامد سنگین) — hamedsangin.cv
+
+> Official academic portfolio, publications, open-source Grasshopper plugins, 74-city Iran EPW climate dataset (ITMY), and free client-side Building Science Web Tools Lab by Hamed Sangin (Eurac Research, Bolzano, Italy).
+
+## Core Pages
+- [Academic Portfolio & CV (English / Multilingual)](https://hamedsangin.cv/): Complete research profile, 14 peer-reviewed publications & preprints (H-index 9), 23+ peer-reviewed journals, education (University of Pisa, Politecnico di Torino, Tehran University of Art), and downloadable CV PDF.
+- [وب‌سایت رسمی و رزومه علمی حامد سنگین (Persian / فارسی)](https://hamedsangin.cv/fa/): Dedicated Persian RTL academic profile, Iranian EPW resources, research summary, and publications.
+
+## Free Browser-Based Building Science Web Tools (100% Client-Side)
+- [Building Science Web Tools Hub](https://hamedsangin.cv/tools/): Overview of all free zero-install browser calculators and Rhino/Grasshopper plugins.
+- [EPW Weather File Analyzer](https://hamedsangin.cv/tools/epw-analyzer/): Drop any EnergyPlus `.epw` weather file in the browser for instant monthly dry-bulb temperature envelopes, GHI/DNI solar irradiation charts, 16-sector wind rose, ASHRAE 55 adaptive comfort ratios, customizable HDD/CDD, and CSV/JSON export.
+- [Iran 74-City EnergyPlus (.epw) Climate Directory (ITMY / BHRC)](https://hamedsangin.cv/tools/iran-epw/): Bilingual English & Persian searchable table of 74 Iranian synoptic stations (Tehran, Mashhad, Isfahan, Shiraz, Tabriz, Yazd, Ahvaz, Rasht, Bandar Abbas, Kish, etc.) with WMO IDs, elevation, mean/min/max temperatures, annual GHI, HDD18, CDD22, CSV export, and global download access.
+- [Daylight Factor, WWR & Light Shelf Calculator](https://hamedsangin.cv/tools/daylight-wwr/): Interactive BRE/Lynes Average Daylight Factor, Window-to-Wall Ratio (WWR), light-shelf daylight penetration depth, and perimeter glare screening with live 2D architectural section diagrams.
+- [Urban Heat Island (UHI) → PV Efficiency & Green-Roof Recovery Calculator](https://hamedsangin.cv/tools/uhi-pv-estimator/): Estimate rooftop and BIPV electricity generation losses under Urban Heat Island warming and kWh/CO₂ recovery from biosolar green roofs (companion to *Energy Reports*, 2026, DOI 10.1016/j.egyr.2026.109044).
+- [Climate-Responsive PCM Envelope Advisor](https://hamedsangin.cv/tools/pcm-selector/): Select optimal Phase Change Material (PCM) melting-point windows, night-time solidification recharge scores, peak temperature shaving, and 24-hour indoor temperature damping (companion to *ChameleonPCM*).
+
+## Open-Source Grasshopper Plugins & Datasets
+- [BPSimulation Weather File Tools (Food4Rhino)](https://www.food4rhino.com/en/app/bpsimulation-weather-file-tools): Grasshopper plugin for Iranian province-city lookup and worldwide EPW/ITMY weather file downloads.
+- [ChameleonPCM (Food4Rhino)](https://www.food4rhino.com/en/app/chameleonpcm): Grasshopper plugin generating EnergyPlus-ready Phase Change Material definitions for Honeybee workflows.
+- [ITMY — 74-City Iran EPW Climate Repository (GitHub)](https://github.com/hamedsangin/ITMY): Curated open-access archive of 74 BHRC-sourced `.epw` weather files across Iran.
+
+## Verified Academic Profiles
+- Google Scholar: https://scholar.google.com/citations?user=AbOPpfAAAAAJ&hl=en
+- ORCID: https://orcid.org/0000-0002-1446-2500
+- ResearchGate: https://www.researchgate.net/profile/Hamed-Sangin
+- LinkedIn: https://www.linkedin.com/in/hamedsangin
+- GitHub: https://github.com/hamedsangin

@@ -18,9 +18,9 @@ window.SITE_I18N = {
     // =========================================================================
     en: {
       meta: {
-        title: "Hamed Sangin — Climate-Responsive Built Environment & Sustainable Energy Researcher",
+        title: "Hamed Sangin — Building Science Researcher, CV & EPW Tools",
         description:
-          "Academic portfolio and CV of Hamed Sangin, interdisciplinary researcher at Eurac Research (Bolzano, Italy) specializing in building performance simulation, Nature-based Solutions, urban microclimate, BIPV, and multi-objective optimization."
+          "Official academic CV & free building simulation tools of Hamed Sangin (حامد سنگین) — Eurac Research (H-index 9): EPW Analyzer, 74-City Iran EPW, Daylight & WWR, UHI-PV & PCM."
       },
       ui: {
         skipToContent: "Skip to main content",
